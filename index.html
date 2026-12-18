@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b4057">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>CAN-C6 Studio v2.2</title>
+<style>
+:root{--bg:#d4d7da;--pn:#e9ebed;--pn2:#dde0e3;--ln:#a9afb5;--tx:#1b1f23;--mu:#5c656e;--ac:#1f5fa8;--ok:#1e7d32;--wa:#b36b00;--er:#c62828;--tm:#4a3a8c;--fld:#ffffff;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%;}body{display:flex;flex-direction:column;height:100vh;height:100dvh;}html,body{background:var(--bg);color:var(--tx);font:13px/1.4 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#2b4057;color:#fff;border-bottom:2px solid #1d2d3e}header h1 b{color:#8fc3ff!important}
+header h1{font-size:15px;margin:0 12px 0 0;letter-spacing:.5px}header h1 b{color:var(--ac)}
+button{background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--ac)}button.pri{background:#1f5fa8;border-color:#174a84;color:#fff}button.dan{background:#b3261e;border-color:#8c1d17;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{background:var(--fld);color:var(--tx);border:1px solid var(--ln);border-radius:4px;padding:4px 6px;font:inherit}
+input.mono,textarea{font-family:var(--mono)}
+.chip{color:var(--tx);display:inline-flex;gap:6px;align-items:center;padding:3px 8px;border-radius:12px;background:var(--pn2);border:1px solid var(--ln);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mu)}.dot.ok{background:var(--ok)}.dot.wa{background:var(--wa)}.dot.er{background:var(--er)}
+nav{display:flex;gap:2px;padding:0 12px;background:var(--pn);border-bottom:1px solid var(--ln)}
+nav button{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 14px;color:var(--mu)}
+nav button.on{color:var(--ac);border-bottom-color:var(--ac);font-weight:600}
+main{flex:1;min-height:0;overflow:hidden}
+section{display:none;height:100%;overflow:auto;padding:10px 12px}section.on{display:block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:10px}
+.card h3{margin:0 0 8px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.6px}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12px}
+th{position:sticky;top:0;background:#cfd4d9;text-align:left;font-weight:600;color:#1b1f23;padding:4px 6px;border-bottom:1px solid var(--ln);font-family:"Segoe UI",sans-serif}
+td{padding:2px 6px;border-bottom:1px solid #c9cdd1;white-space:nowrap}td.dat{white-space:normal;max-width:520px;word-break:break-all}
+tbody tr:nth-child(even) td{background:#f4f5f6}tbody tr:nth-child(odd) td{background:#fff}tr.tx td{color:var(--tm)}tr.ev td{background:#fde8e7!important}tr.ev td{color:var(--er)}td.int{color:#0b4a8b;white-space:normal;font-family:"Segoe UI",system-ui,sans-serif}
+.tbl{max-height:calc(100vh - 220px);overflow:auto;border:1px solid var(--ln);border-radius:6px}
+.mu{color:var(--mu)}.ok{color:var(--ok)}.wa{color:var(--wa)}.er{color:var(--er)}
+.bar{height:10px;background:var(--fld);border:1px solid var(--ln);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px}
+canvas{width:100%;height:160px;background:var(--fld);border:1px solid var(--ln);border-radius:4px}
+#console{height:180px;overflow:auto;font-family:var(--mono);font-size:11px;background:var(--fld);border:1px solid var(--ln);border-radius:4px;padding:4px}
+footer{display:flex;gap:18px;padding:5px 12px;background:var(--pn);border-top:1px solid var(--ln);font-size:12px;color:var(--mu)}
+.banner{background:#fff4d6;border:1px solid #d9a53a;color:#6b4300;padding:6px 10px;border-radius:4px;margin-bottom:8px}
+label.ck{display:inline-flex;gap:4px;align-items:center}
+.chips{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}header button,header h1{white-space:nowrap;flex-shrink:0}
+.mobOnly{display:none}
+.help h2{font-size:15px;margin:14px 0 6px;color:#2b4057}.help h2:first-child{margin-top:0}.help ol,.help ul{margin:4px 0 8px;padding-left:22px}.help li{margin:3px 0}
+.help code{font-family:var(--mono);background:var(--fld);border:1px solid var(--ln);border-radius:3px;padding:0 4px}
+.help table{font-family:inherit;font-size:12.5px}.help td{white-space:normal;padding:4px 6px;vertical-align:top}
+.envok{color:var(--ok);font-weight:600}.envno{color:var(--er);font-weight:600}
+/* ---------- Điện thoại / màn hình hẹp ---------- */
+@media (max-width:760px), (max-height:500px){
+  html,body{font-size:14px}
+  header{flex-wrap:wrap;gap:6px;padding:6px 8px;padding-top:max(6px,env(safe-area-inset-top))}
+  header h1{font-size:15px;margin:0;flex:1 1 calc(100% - 60px);order:0}
+  header #btnHelpM{flex:0 0 44px;order:1;min-height:32px;padding:4px}
+  header select{flex:1 1 40%;min-width:0;font-size:14px;padding:6px;order:2}
+  header button{flex:1 1 28%;padding:8px 4px;order:3;font-size:14px}
+  .mobOnly{display:inline-block}
+  .chips{order:4;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:none}
+  .chip{flex:0 0 auto}
+  nav{overflow-x:auto;padding:0 4px;scrollbar-width:none;flex-wrap:nowrap}
+  nav button{flex:0 0 auto;padding:10px 12px;white-space:nowrap}
+  section{padding:8px}
+  .grid2,.grid3{grid-template-columns:1fr!important}
+  button{padding:8px 12px;min-height:38px}
+  input,select{padding:7px 8px;min-height:38px;font-size:15px}
+  input[type=checkbox]{min-height:auto;width:20px;height:20px}
+  .row{gap:6px}
+  .tbl{max-height:calc(100dvh - 250px)!important}
+  td.dat{max-width:none;min-width:150px}
+  #console{height:140px}
+  footer{gap:10px;flex-wrap:wrap;padding:4px 8px;padding-bottom:max(4px,env(safe-area-inset-bottom));font-size:11px}
+  .help{font-size:14px}
+}
+@media (max-height:500px){
+  header{flex-wrap:nowrap;padding:4px 8px;padding-left:max(8px,env(safe-area-inset-left))}
+  header h1{display:none}
+  header select,header button,header #btnHelpM{flex:1 1 auto;order:0;min-height:34px;padding:4px 8px}
+  header #btnHelpM{flex:0 0 44px}
+  .chips{display:none}
+  nav button{padding:6px 10px;min-height:0}
+  section .row{margin-bottom:4px}
+  .tbl{max-height:max(150px,calc(100dvh - 170px))!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>CAN-C6</b> Studio</h1>
+  <select id="devType" title="Loại thiết bị"><option value="c6">CAN-C6 (ESP32-C6)</option><option value="v6">USB-CAN V6.0 (CAN_LIN_Tool)</option></select>
+  <button id="btnSer" class="pri">🔌 Kết nối USB</button>
+  <button id="btnSim">🧪 Mô phỏng</button>
+  <button id="btnDis" class="dan" disabled>Ngắt</button>
+  <select id="xport" title="Đường kết nối USB"><option value="auto">Cổng: tự động</option><option value="serial">Web Serial</option><option value="usb">WebUSB (CDC)</option></select>
+  <button id="btnHelpM" class="mobOnly" title="Hướng dẫn điện thoại">📱</button>
+  <div class="chips">
+  <span class="chip"><span class="dot" id="dLink"></span><span id="sLink">Chưa kết nối</span></span>
+  <span class="chip"><span class="dot" id="dCh0"></span>CH0 <span id="sCh0">—</span></span>
+  <span class="chip"><span class="dot" id="dCh1"></span>CH1 <span id="sCh1">—</span></span>
+  <span class="chip"><span class="dot" id="dCh2"></span>CH2 FD <span id="sCh2">—</span></span>
+  <span class="chip"><span class="dot" id="dCh3"></span>CH3 FD <span id="sCh3">—</span></span>
+  </div>
+</header>
+<nav id="tabs">
+  <button data-t="dev" class="on">Thiết bị</button><button data-t="trace">Trace</button><button data-t="tx">Gửi</button>
+  <button data-t="stat">Thống kê</button><button data-t="co">CANopen</button><button data-t="j1939">J1939</button>
+  <button data-t="dbc">DBC</button><button data-t="lin" id="tabLin" style="display:none">LIN</button><button data-t="log">Ghi log</button><button data-t="mob">📱 Điện thoại</button>
+</nav>
+<main>
+<!-- ============ THIẾT BỊ ============ -->
+<section id="t-dev" class="on">
+  <div id="noSerial" class="banner" style="display:none">Trình duyệt không hỗ trợ Web Serial. Dùng Chrome/Edge trên máy tính và mở file này trực tiếp (file:// hoặc localhost). Chế độ mô phỏng vẫn hoạt động.</div>
+  <div class="grid3">
+    <div class="card"><h3>Thông tin thiết bị</h3><div class="kv" id="devInfo"><span class="mu">—</span><span></span></div></div>
+    <div class="card" id="chCard0"></div>
+    <div class="card" id="chCard1"></div>
+  </div>
+  <div class="grid3" style="margin-top:10px">
+    <div class="card" id="chCard2"></div>
+    <div class="card" id="chCard3"></div>
+    <div class="card"><h3>Đường truyền</h3>
+      <label class="ck"><input type="checkbox" id="binMode" checked> Dùng giao thức nhị phân khi thiết bị hỗ trợ (khuyên dùng cho CAN FD, tải cao)</label>
+      <div class="mu" style="margin-top:6px">Khung dữ liệu đi dạng gói nhị phân (A5 01 len … sum8); trạng thái, sự kiện và lệnh vẫn ở dạng chữ. Tắt để xem khung dạng chữ trong console.</div>
+      <div class="kv" style="margin-top:8px" id="linkStat"></div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card"><h3>WiFi / TCP</h3>
+      <div class="row"><input id="wSsid" placeholder="SSID (để trống = phát AP)"><input id="wPass" type="password" placeholder="Mật khẩu"><button id="wSave">Lưu & khởi động lại</button></div>
+      <div class="mu">Thiết bị mở cổng TCP 3333 với cùng giao thức (SLCAN + X). Dùng với python-can: <code>slcan</code> qua <code>socket://IP:3333</code>. Mặc định phát AP <code>CANC6-xxxx</code> / mật khẩu <code>canc6-1234</code>.</div>
+      <div class="row" style="margin-top:8px"><button id="cfgSave">💾 Lưu cấu hình kênh vào thiết bị</button><button id="devReboot">Khởi động lại</button></div>
+    </div>
+    <div class="card"><h3>Console giao thức</h3><div id="console"></div>
+      <div class="row" style="margin-top:6px"><input id="rawCmd" class="mono" style="flex:1" placeholder="Lệnh thô, ví dụ XS 0 123 S D 2 0102"><button id="rawSend">Gửi</button><label class="ck"><input type="checkbox" id="conFrames"> hiện khung</label></div>
+    </div>
+  </div>
+</section>
+<!-- ============ TRACE ============ -->
+<section id="t-trace">
+  <div class="row">
+    <button id="trPause">⏸ Tạm dừng</button><button id="trClear">Xoá</button>
+    <label class="ck"><input type="checkbox" id="trFixed"> Chế độ cố định (1 dòng / ID)</label>
+    Kênh <select id="trCh"><option value="">Tất cả</option><option>0</option><option>1</option><option>2</option><option>3</option></select>
+    Lọc ID <input id="trFilt" class="mono" placeholder="100-1FF, 18FEEE00, !80" style="width:220px">
+    <label class="ck"><input type="checkbox" id="trTx" checked> TX</label><label class="ck"><input type="checkbox" id="trEv" checked> Lỗi</label>
+    Giải mã CH0 <select id="pr0"><option value="auto">Tự động</option><option value="co">CANopen</option><option value="j">J1939</option><option value="raw">Thô</option></select>
+    CH1 <select id="pr1"><option value="auto">Tự động</option><option value="co">CANopen</option><option value="j">J1939</option><option value="raw">Thô</option></select>
+    CH2 <select id="pr2"><option value="raw">Thô</option><option value="auto">Tự động</option><option value="co">CANopen</option><option value="j">J1939</option></select>
+    CH3 <select id="pr3"><option value="raw">Thô</option><option value="auto">Tự động</option><option value="co">CANopen</option><option value="j">J1939</option></select>
+  </div>
+  <div class="tbl" id="trWrap"><table><thead id="trHead"></thead><tbody id="trBody"></tbody></table></div>
+</section>
+<!-- ============ GỬI ============ -->
+<section id="t-tx">
+  <div class="card"><h3>Soạn khung</h3>
+    <div class="row">Kênh <select id="txCh"><option>0</option><option>1</option><option>2</option><option>3</option></select>
+      ID (hex) <input id="txId" class="mono" value="123" style="width:100px">
+      <label class="ck"><input type="checkbox" id="txExt"> 29-bit</label><label class="ck"><input type="checkbox" id="txRtr"> RTR</label>
+      <label class="ck"><input type="checkbox" id="txFd"> CAN FD</label><label class="ck"><input type="checkbox" id="txBrs"> BRS</label>
+      Độ dài <select id="txDlc"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>12</option><option>16</option><option>20</option><option>24</option><option>32</option><option>48</option><option>64</option></select>
+      Dữ liệu <input id="txData" class="mono" value="11 22 33 44 55 66 77 88" style="width:240px">
+      Chu kỳ (ms) <input id="txPer" type="number" min="0" value="0" style="width:80px">
+      <button id="txSend" class="pri">Gửi 1 lần</button><button id="txAdd">+ Thêm vào danh sách</button></div>
+    <div class="mu">Khung FD chỉ gửi được trên CH2/CH3 khi kênh mở ở chế độ CAN FD (có bitrate pha dữ liệu). Chu kỳ &gt; 0: thiết bị tự phát (16 khe, chính xác theo ms, không phụ thuộc PC). Kênh ở chế độ Listen-only sẽ từ chối gửi.</div>
+  </div>
+  <div class="card" style="margin-top:10px"><h3>Danh sách gửi</h3>
+    <table><thead><tr><th>#</th><th>Kênh</th><th>ID</th><th>Loại</th><th>DLC</th><th>Dữ liệu</th><th>Chu kỳ</th><th>Trạng thái</th><th></th></tr></thead><tbody id="txList"></tbody></table>
+  </div>
+</section>
+<!-- ============ THỐNG KÊ ============ -->
+<section id="t-stat">
+  <div class="grid2"><div class="card" id="st0"></div><div class="card" id="st1"></div><div class="card" id="st2"></div><div class="card" id="st3"></div></div>
+  <div class="card" style="margin-top:10px"><h3>Tải bus (%) — 60 s</h3><canvas id="loadCv" width="1200" height="160"></canvas><div class="mu">CH0 xanh dương · CH1 xanh lá · CH2 cam · CH3 tím</div></div>
+  <div class="card" style="margin-top:10px"><h3>Theo ID</h3><div class="tbl" style="max-height:360px"><table><thead><tr><th>Kênh</th><th>ID</th><th>Số khung</th><th>Chu kỳ TB (ms)</th><th>Jitter (ms)</th><th>Khung/s</th><th>Dữ liệu cuối</th></tr></thead><tbody id="idStat"></tbody></table></div></div>
+</section>
+<!-- ============ CANOPEN ============ -->
+<section id="t-co">
+  <div class="row">Kênh <select id="coCh"><option>0</option><option>1</option><option>2</option><option>3</option></select>
+    <button id="coScan">🔍 Quét node (SDO 1000h)</button><button id="coSync">Gửi SYNC</button>
+    NMT: <select id="nmtNode"><option value="0">Tất cả</option></select>
+    <button data-nmt="1">Start</button><button data-nmt="2">Stop</button><button data-nmt="128">Pre-Op</button><button data-nmt="129">Reset node</button><button data-nmt="130">Reset comm</button>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Node trên mạng</h3><table><thead><tr><th>Node</th><th>Trạng thái</th><th>Heartbeat</th><th>Tên thiết bị</th><th>Device type</th><th>EMCY cuối</th><th></th></tr></thead><tbody id="coNodes"></tbody></table></div>
+    <div class="card"><h3>SDO client</h3>
+      <div class="row">Node <input id="sdoNode" type="number" min="1" max="127" value="5" style="width:60px">
+        Index <input id="sdoIdx" class="mono" value="1008" style="width:70px"> Sub <input id="sdoSub" class="mono" value="00" style="width:45px">
+        Kiểu <select id="sdoType"><option>u8</option><option>u16</option><option selected>u32</option><option>i8</option><option>i16</option><option>i32</option><option>str</option><option>hex</option></select></div>
+      <div class="row"><button id="sdoRd" class="pri">Đọc</button>Giá trị <input id="sdoVal" class="mono" style="width:140px"><button id="sdoWr">Ghi (expedited ≤4 byte)</button><button id="sdoInfo">Đọc thông tin thiết bị</button></div>
+      <div id="sdoLog" style="height:240px;overflow:auto;font-family:var(--mono);font-size:12px;background:var(--fld);border:1px solid var(--ln);border-radius:4px;padding:4px"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:10px"><h3>EMCY</h3><table><thead><tr><th>Thời gian</th><th>Node</th><th>Mã lỗi</th><th>Mô tả</th><th>Error reg</th><th>Dữ liệu NSX</th></tr></thead><tbody id="coEmcy"></tbody></table></div>
+</section>
+<!-- ============ J1939 ============ -->
+<section id="t-j1939">
+  <div class="row">Kênh <select id="jCh"><option>0</option><option selected>1</option><option>2</option><option>3</option></select>
+    Yêu cầu PGN <input id="jReqPgn" class="mono" value="65260" style="width:80px"> tới DA <input id="jReqDa" class="mono" value="FF" style="width:50px"> (SA của tool = F9)
+    <button id="jReq">Gửi Request (PGN 59904)</button><span id="jMsg"></span></div>
+  <div class="grid2">
+    <div class="card"><h3>Thông số (SPN)</h3><div class="tbl" style="max-height:420px"><table><thead><tr><th>SA</th><th>PGN</th><th>Tên</th><th>SPN</th><th>Thông số</th><th>Giá trị</th><th>Chu kỳ</th></tr></thead><tbody id="jSpn"></tbody></table></div></div>
+    <div>
+      <div class="card"><h3>Address Claim (NAME)</h3><table><thead><tr><th>SA</th><th>Identity</th><th>NSX</th><th>Chức năng</th><th>Ngành</th><th>AAC</th></tr></thead><tbody id="jAc"></tbody></table></div>
+      <div class="card" style="margin-top:10px"><h3>DM1 – lỗi đang hoạt động</h3><table><thead><tr><th>SA</th><th>Đèn</th><th>SPN</th><th>FMI</th><th>OC</th><th>Mô tả</th></tr></thead><tbody id="jDm1"></tbody></table></div>
+      <div class="card" style="margin-top:10px"><h3>Gói nhiều khung (TP BAM/CMDT)</h3><table><thead><tr><th>SA</th><th>PGN</th><th>Kích thước</th><th>Nội dung</th></tr></thead><tbody id="jTp"></tbody></table></div>
+    </div>
+  </div>
+</section>
+<!-- ============ DBC ============ -->
+<section id="t-dbc">
+  <div class="row"><input type="file" id="dbcFile" accept=".dbc"><button id="dbcDemo">Nạp DBC mẫu (mô phỏng)</button><span id="dbcInfo" class="mu"></span>
+    Áp dụng cho kênh <select id="dbcCh"><option value="">Tất cả</option><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
+  <div class="grid2">
+    <div class="card"><h3>Tín hiệu</h3><div class="tbl" style="max-height:480px"><table><thead><tr><th>Message</th><th>Tín hiệu</th><th>Giá trị</th><th>Đơn vị</th><th>Raw</th><th>Vẽ</th></tr></thead><tbody id="dbcSig"></tbody></table></div></div>
+    <div class="card"><h3>Đồ thị tín hiệu (30 s)</h3><div id="plotName" class="mu">Chọn ☐ ở cột “Vẽ”</div><canvas id="plotCv" width="900" height="300" style="height:300px"></canvas></div>
+  </div>
+</section>
+<!-- ============ LOG ============ -->
+<section id="t-lin">
+  <div class="grid2">
+    <div class="card"><h3>Cấu hình LIN</h3>
+      <div class="row">Chế độ <select id="linMode"><option value="1">Master (chủ)</option><option value="0">Slave (tớ)</option></select>
+        Bitrate <select id="linBaud"><option>2400</option><option>4800</option><option>9600</option><option>10417</option><option>14400</option><option selected>19200</option><option>57600</option></select>
+        <button id="linApply" class="pri">Áp dụng</button></div>
+      <div class="mu">Cổng LIN của USB-CAN V6.0 cần cấp nguồn ngoài 5–24 V vào chân 12V. Thiết bị tự tính PID và checksum; byte cuối khung nhận cho biết checksum đúng hay sai.</div>
+    </div>
+    <div class="card"><h3>Gửi khung LIN</h3>
+      <div class="row">ID (hex 00–3F) <input id="linId" class="mono" value="05" style="width:60px">
+        Dữ liệu <input id="linData" class="mono" value="11 22 33 44 55 66 77 88" style="width:220px"></div>
+      <div class="row">Checksum <select id="linCk"><option value="2">Enhanced (LIN 2.x)</option><option value="1">Classic (LIN 1.x)</option></select>
+        <label class="ck"><input type="checkbox" id="linHdr"> Chỉ gửi header (đọc slave)</label>
+        Chu kỳ (ms) <input id="linPer" type="number" min="0" value="0" style="width:80px">
+        <button id="linSend" class="pri">Gửi</button><button id="linStop">Dừng chu kỳ</button></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:10px"><h3>Khung LIN</h3>
+    <div class="row"><button id="linClr">Xoá</button><span class="mu" id="linCnt"></span></div>
+    <div class="tbl" style="max-height:calc(100vh - 360px)"><table><thead><tr><th>Thời gian (s)</th><th>Hướng</th><th>ID</th><th>PID</th><th>Độ dài</th><th>Dữ liệu</th><th>Checksum</th><th>Kết quả</th></tr></thead><tbody id="linBody"></tbody></table></div>
+  </div>
+</section>
+<section id="t-log">
+  <div class="card"><h3>Ghi dữ liệu</h3>
+    <div class="row"><button id="recBtn" class="pri">⏺ Bắt đầu ghi</button><span id="recInfo" class="mu">Chưa ghi</span></div>
+    <div class="row"><button id="expCsv">Xuất CSV</button><button id="expAsc">Xuất Vector ASC</button><button id="expTrace">Xuất bộ đệm trace (CSV)</button><button id="recClr">Xoá bản ghi</button></div>
+    <div class="mu">Bản ghi lưu trong RAM trình duyệt (tối đa 2 triệu khung). ASC mở được bằng CANalyzer/CANoe, SavvyCAN, asammdf.</div>
+  </div>
+</section>
+<!-- ============ ĐIỆN THOẠI ============ -->
+<section id="t-mob" class="help">
+  <div class="grid2">
+  <div class="card"><h3>Kiểm tra trình duyệt này</h3><div class="kv" id="envBox"></div>
+    <div class="row" style="margin-top:8px"><button id="btnEnvTest">Kiểm tra lại</button><button id="btnInstall" style="display:none" class="pri">⬇ Cài thành ứng dụng</button></div></div>
+  <div class="card"><h3>Hỗ trợ trên điện thoại</h3>
+    <table><tbody>
+    <tr><td><b>Android + Chrome</b></td><td class="envok">Dùng được</td><td>Chrome có Web Serial dùng trực tiếp; bản cũ hơn tự chuyển sang WebUSB (CDC). Cả CAN-C6 lẫn USB-CAN V6.0 đều là USB CDC nên chạy được.</td></tr>
+    <tr><td><b>Android + Edge / Opera</b></td><td class="wa">Thường được</td><td>Nhân Chromium, dùng WebUSB. Nếu lỗi, chuyển sang Chrome.</td></tr>
+    <tr><td><b>Samsung Internet, Firefox</b></td><td class="envno">Không</td><td>Không có Web Serial/WebUSB. Mở bằng Chrome.</td></tr>
+    <tr><td><b>iPhone / iPad</b></td><td class="envno">Không kết nối USB</td><td>Mọi trình duyệt iOS đều dùng WebKit, không có Web Serial/WebUSB. Chỉ chạy được <b>chế độ mô phỏng</b> (để học/demo).</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-top:10px">
+  <h2>1. Chuẩn bị phần cứng</h2>
+  <ul>
+    <li><b>Cáp OTG</b>: điện thoại USB-C → đầu chuyển <b>OTG USB-C (đực) → USB-A (cái)</b>, rồi cắm cáp của thiết bị vào. Bo CAN-C6 cổng USB-C có thể dùng cáp <b>C–C</b> trực tiếp.</li>
+    <li>Một số máy (Xiaomi, OPPO, vivo, realme) phải <b>bật OTG</b> trong Cài đặt → Kết nối/Thiết bị khác → OTG. Mục này thường tự tắt sau 10 phút không dùng.</li>
+    <li><b>Nguồn:</b> điện thoại thường chỉ cấp tối đa ~500 mA qua OTG. USB-CAN V6.0 đủ dùng. CAN-C6 Rev B chạy cả 4 kênh cách ly thì nên <b>cấp 24 V từ tủ</b> vào cổng VIN, USB chỉ để truyền dữ liệu.</li>
+    <li>Điện thoại không cách ly. Khi đo trên mạng CAN có nhiễu, ưu tiên CAN-C6 (cách ly ISOW1044). USB-CAN V6.0 không cách ly nên tránh nối mass điện thoại vào tủ có điện thế lạ.</li>
+  </ul>
+
+  <h2>2. Cài đặt lên điện thoại</h2>
+  <p class="mu">Chrome chỉ cho dùng USB trên trang <b>HTTPS</b> hoặc <b>localhost</b>. Mở thẳng file .html từ trình quản lý tệp (content://) thường bị chặn USB.</p>
+  <b>Cách A – khuyên dùng: đưa lên HTTPS rồi cài như ứng dụng (PWA)</b>
+  <ol>
+    <li>Giải nén gói <code>CANC6_Studio_v2.2_mobile.zip</code>. Thư mục có <code>index.html</code>, <code>manifest.webmanifest</code>, <code>sw.js</code> và các biểu tượng.</li>
+    <li>Đưa cả thư mục lên một máy chủ HTTPS. Có thể dùng <b>GitHub Pages</b> (miễn phí: tạo repo → Upload files → Settings → Pages), <b>Netlify Drop</b> (kéo thả thư mục), hoặc máy chủ nội bộ công ty có chứng chỉ.</li>
+    <li>Trên Android mở <b>Chrome</b> → vào địa chỉ đó.</li>
+    <li>Bấm <b>⋮ → Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>), hoặc nút <b>⬇ Cài thành ứng dụng</b> ở trên.</li>
+    <li>Biểu tượng <b>CAN-C6</b> xuất hiện trên màn hình chính, mở toàn màn hình như app. Sau lần mở đầu tiên, ứng dụng <b>chạy được khi không có mạng</b> (nhờ service worker).</li>
+  </ol>
+  <b>Cách B – không cần máy chủ: Termux + localhost</b>
+  <ol>
+    <li>Cài <b>Termux</b> (F-Droid). Chạy <code>pkg install python</code> và <code>termux-setup-storage</code>.</li>
+    <li>Chép thư mục vào <code>Download/canc6</code>, rồi chạy <code>cd ~/storage/downloads/canc6 &amp;&amp; python -m http.server 8080</code>.</li>
+    <li>Mở Chrome → <code>http://localhost:8080</code> → cài như Cách A. Termux phải đang chạy khi mở lần đầu, các lần sau chạy offline.</li>
+  </ol>
+
+  <h2>3. Kết nối và sử dụng</h2>
+  <ol>
+    <li>Cắm thiết bị qua OTG. Android có thể hỏi “Mở bằng ứng dụng nào?” → bấm <b>Huỷ</b> (không chọn app khác, nếu không app đó sẽ giữ cổng).</li>
+    <li>Chọn loại thiết bị: <b>CAN-C6</b> hoặc <b>USB-CAN V6.0</b>. Ô <b>Cổng</b> để <b>tự động</b>.</li>
+    <li>Bấm <b>🔌 Kết nối USB</b> → Chrome hiện danh sách thiết bị → chọn thiết bị → <b>Kết nối</b>. Nếu Android hỏi “Cho phép Chrome truy cập thiết bị USB?” → <b>OK</b>.</li>
+    <li>Trong lúc kết nối, ứng dụng <b>giữ màn hình sáng</b> để không mất dữ liệu khi máy tắt màn hình.</li>
+    <li>Thanh tab vuốt ngang được. Bảng <b>Trace</b> nên xem khi <b>xoay ngang</b> điện thoại (khi đó ẩn thanh trạng thái kênh cho rộng chỗ).</li>
+    <li><b>Ghi log → Xuất CSV/ASC</b>: trên điện thoại sẽ mở bảng <b>Chia sẻ</b> (Zalo, Gmail, Drive…). Nếu không chia sẻ được thì file được lưu vào <b>Download</b>.</li>
+    <li>Cần đổi cách kết nối thì chọn ô <b>Cổng</b>: <b>Web Serial</b> (Chrome mới) hoặc <b>WebUSB (CDC)</b> (Chrome cũ, Edge).</li>
+  </ol>
+
+  <h2>4. Xử lý sự cố</h2>
+  <table><tbody>
+    <tr><td><b>Danh sách thiết bị trống</b></td><td>Cáp chỉ sạc (không có dây dữ liệu), chưa bật OTG, hoặc đầu chuyển không phải OTG. Thử rút cắm lại.</td></tr>
+    <tr><td><b>“Không chiếm được giao diện USB”</b></td><td>Một app khác (Serial USB Terminal…) đang giữ thiết bị. Đóng app đó, rút cắm lại, chọn <b>Huỷ</b> khi Android hỏi mở bằng app nào.</td></tr>
+    <tr><td><b>Kết nối được nhưng không có khung CAN</b></td><td>Sai bitrate hoặc kênh chưa mở. Với CAN-C6, dùng <b>Tự dò bitrate</b>. Với V6.0, đặt đúng bitrate ở thẻ thiết bị.</td></tr>
+    <tr><td><b>CAN-C6 khởi động lại khi kết nối</b></td><td>Bình thường: ESP32-C6 USB-JTAG phản ứng với DTR/RTS. Thiết bị chạy lại sau ~1 s.</td></tr>
+    <tr><td><b>Mất kết nối giữa chừng</b></td><td>Thiếu nguồn OTG (cấp 24 V cho CAN-C6), hoặc chế độ tiết kiệm pin của máy đóng Chrome. Tắt tối ưu pin cho Chrome.</td></tr>
+    <tr><td><b>Thiết bị chip FTDI/CH340/CP210x</b></td><td>Không phải CDC chuẩn. Chế độ WebUSB không điều khiển được; chỉ chạy nếu Chrome có Web Serial gốc.</td></tr>
+  </tbody></table>
+  </div>
+</section>
+</main>
+<footer><span id="fFrames">0 khung</span><span id="fRate">0 khung/s</span><span id="fMode">—</span><span id="fRec"></span></footer>
+
+<script>
+"use strict";
+/* =========================================================================
+   Tiện ích
+   ========================================================================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const H = (n, w) => (n >>> 0).toString(16).toUpperCase().padStart(w, "0");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hexBytes = d => Array.from(d, b => H(b, 2)).join(" ");
+const u16 = (d, i) => d[i] | (d[i + 1] << 8);
+const u32 = (d, i) => (d[i] | (d[i + 1] << 8) | (d[i + 2] << 16) | (d[i + 3] << 24)) >>> 0;
+const i32 = (d, i) => d[i] | (d[i + 1] << 8) | (d[i + 2] << 16) | (d[i + 3] << 24);
+const fmtT = t => t.toFixed(6);
+function download(name, text) {
+  const mobile = matchMedia("(pointer:coarse)").matches;
+  if (mobile && navigator.canShare) {
+    const f = new File([text], name, { type: "text/plain" });
+    if (navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f], title: name }).catch(e => { if (e.name !== "AbortError") saveFile(name, text); });
+      return;
+    }
+  }
+  saveFile(name, text);
+}
+function saveFile(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function parseHexData(s) { const c = s.replace(/[^0-9a-fA-F]/g, ""); const o = []; for (let i = 0; i + 1 < c.length; i += 2) o.push(parseInt(c.substr(i, 2), 16)); return o; }
+const BITRATES = [10000, 20000, 50000, 100000, 125000, 250000, 500000, 800000, 1000000];
+const brTxt = b => b >= 1e6 ? (b / 1e6) + " M" : (b / 1e3) + " k";
+const DLC2LEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 20, 24, 32, 48, 64];
+const len2dlc = n => DLC2LEN.findIndex(x => x >= n);
+const DBITRATES = [1000000, 2000000, 4000000, 5000000, 8000000];
+const NCH = 4, CH_COLORS = ["#1f5fa8", "#1e7d32", "#b36b00", "#6a3fb5"];
+
+/* =========================================================================
+   Kết nối: USB (Web Serial) và mô phỏng – cùng một giao diện dòng lệnh
+   ========================================================================= */
+/* Bộ tách luồng: dòng chữ kết thúc \r \n hoặc BEL; gói nhị phân bắt đầu bằng 0xA5 */
+class StreamParser {
+  constructor(onLine, onBin) { this.b = new Uint8Array(0); this.onLine = onLine; this.onBin = onBin; this.dec = new TextDecoder(); this.bad = 0; this.bins = 0; }
+  feed(chunk) {
+    const n = new Uint8Array(this.b.length + chunk.length); n.set(this.b); n.set(chunk, this.b.length); let b = n, i = 0;
+    while (i < b.length) {
+      if (b[i] === 0xA5) {
+        if (b.length - i < 3) break;
+        const L = b[i + 2]; if (b.length - i < 4 + L) break;
+        let sum = 0; for (let k = i + 1; k < i + 3 + L; k++) sum = (sum + b[k]) & 255;
+        if (sum === b[i + 3 + L]) { this.bins++; this.onBin(b[i + 1], b.subarray(i + 3, i + 3 + L)); i += 4 + L; }
+        else { this.bad++; i++; }
+        continue;
+      }
+      let j = i; while (j < b.length && b[j] !== 13 && b[j] !== 10 && b[j] !== 7 && b[j] !== 0xA5) j++;
+      if (j >= b.length) { if (b.length - i > 4096) i = b.length; break; }
+      if (b[j] === 0xA5) { const ln = this.dec.decode(b.subarray(i, j)); if (ln.trim()) this.onLine(ln); i = j; continue; }
+      const ln = this.dec.decode(b.subarray(i, j)); if (b[j] === 7) this.onLine("\x07"); else if (ln) this.onLine(ln);
+      i = j + 1;
+    }
+    this.b = b.slice(i);
+  }
+}
+/* =========================================================================
+   Cổng USB: Web Serial (máy tính, Chrome Android mới) hoặc WebUSB CDC-ACM (Android)
+   ========================================================================= */
+class UsbCdcPort {                       // giả lập SerialPort trên WebUSB cho thiết bị USB CDC-ACM
+  constructor(dev) { this.d = dev; this.readable = null; this.writable = null; }
+  async open({ baudRate = 115200 } = {}) {
+    const d = this.d;
+    await d.open();
+    if (!d.configuration) await d.selectConfiguration(1);
+    const ifs = d.configuration.interfaces;
+    const bulk2 = a => a.endpoints.some(e => e.type === "bulk" && e.direction === "in") && a.endpoints.some(e => e.type === "bulk" && e.direction === "out");
+    const data = ifs.find(i => i.alternates.some(a => a.interfaceClass === 10 && bulk2(a))) || ifs.find(i => i.alternates.some(bulk2));
+    if (!data) { await d.close(); throw new Error("Thiết bị không có giao diện USB CDC (không phải cổng COM ảo chuẩn)"); }
+    const ctl = ifs.find(i => i.alternates.some(a => a.interfaceClass === 2));
+    const alt = data.alternates.find(a => bulk2(a));
+    try { await d.claimInterface(data.interfaceNumber); }
+    catch (e) { await d.close(); throw new Error("Không chiếm được giao diện USB – app khác đang giữ thiết bị? (" + e.message + ")"); }
+    if (alt.alternateSetting) await d.selectAlternateInterface(data.interfaceNumber, alt.alternateSetting);
+    if (ctl) { try { await d.claimInterface(ctl.interfaceNumber); } catch { } }
+    this.ifCtl = ctl ? ctl.interfaceNumber : data.interfaceNumber;
+    this.epIn = alt.endpoints.find(e => e.type === "bulk" && e.direction === "in");
+    this.epOut = alt.endpoints.find(e => e.type === "bulk" && e.direction === "out");
+    const lc = new Uint8Array(7); new DataView(lc.buffer).setUint32(0, baudRate, true); lc[6] = 8;   // 8N1
+    try { await d.controlTransferOut({ requestType: "class", recipient: "interface", request: 0x20, value: 0, index: this.ifCtl }, lc); } catch { }
+    try { await d.controlTransferOut({ requestType: "class", recipient: "interface", request: 0x22, value: 3, index: this.ifCtl }); } catch { } // DTR+RTS
+    const self = this, n = this.epIn.endpointNumber, sz = Math.max(64, this.epIn.packetSize) * 64;
+    this.readable = new ReadableStream({
+      async pull(c) {
+        for (;;) {
+          let r;
+          try { r = await d.transferIn(n, sz); }
+          catch (e) { self.readable = null; c.error(e); return; }
+          if (r.status === "stall") { try { await d.clearHalt("in", n); } catch { } continue; }
+          if (r.data && r.data.byteLength) { c.enqueue(new Uint8Array(r.data.buffer.slice(r.data.byteOffset, r.data.byteOffset + r.data.byteLength))); return; }
+        }
+      },
+      cancel() { self.readable = null; }
+    });
+    this.writable = new WritableStream({ write: ch => d.transferOut(self.epOut.endpointNumber, ch).then(() => { }) });
+  }
+  async close() {
+    const d = this.d;
+    try { await d.controlTransferOut({ requestType: "class", recipient: "interface", request: 0x22, value: 0, index: this.ifCtl }); } catch { }
+    try { await d.close(); } catch { }
+    this.readable = null; this.writable = null;
+  }
+}
+function xportMode() {
+  const m = $("#xport") ? $("#xport").value : "auto";
+  if (m === "serial") return "serial";
+  if (m === "usb") return "usb";
+  return ("serial" in navigator) ? "serial" : (("usb" in navigator) ? "usb" : "none");
+}
+async function requestPortAny() {
+  const m = xportMode();
+  if (m === "serial") { if (!("serial" in navigator)) throw new Error("Trình duyệt này không có Web Serial – chọn Cổng: WebUSB"); return navigator.serial.requestPort(); }
+  if (m === "usb") {
+    if (!("usb" in navigator)) throw new Error("Trình duyệt này không có WebUSB" + (isSecureContext ? "" : " (trang phải mở qua HTTPS hoặc localhost)"));
+    const dev = await navigator.usb.requestDevice({ filters: [] });
+    con("WebUSB: " + (dev.manufacturerName || "") + " " + (dev.productName || "") + ` VID ${H(dev.vendorId, 4)} PID ${H(dev.productId, 4)}`, "mu");
+    App.usbDev = dev;
+    return new UsbCdcPort(dev);
+  }
+  throw new Error("Không có Web Serial hay WebUSB. Android: dùng Chrome qua HTTPS/localhost. iPhone: không hỗ trợ USB – dùng chế độ mô phỏng.");
+}
+/* Giữ màn hình sáng khi đang kết nối (điện thoại) */
+const Wake = {
+  lock: null, want: false,
+  async on() { this.want = true; try { if ("wakeLock" in navigator && !this.lock) { this.lock = await navigator.wakeLock.request("screen"); this.lock.addEventListener("release", () => this.lock = null); } } catch { } },
+  async off() { this.want = false; try { await this.lock?.release(); } catch { } this.lock = null; }
+};
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Wake.want) Wake.on(); });
+if ("usb" in navigator) navigator.usb.addEventListener("disconnect", e => {
+  if (App.usbDev && e.device === App.usbDev) { con("Thiết bị USB đã bị rút", "er"); App.usbDev = null; disconnect(); }
+});
+class SerialLink {
+  async open(parser) {
+    this.port = await requestPortAny();
+    await this.port.open({ baudRate: 2000000, bufferSize: 262144 });
+    this.p = parser; this.alive = true;
+    this.writer = this.port.writable.getWriter();
+    this.loop();
+  }
+  async loop() {
+    while (this.alive && this.port.readable) {
+      this.reader = this.port.readable.getReader();
+      try { for (;;) { const { value, done } = await this.reader.read(); if (done) break; this.p.feed(value); } }
+      catch (e) { con("Lỗi đọc: " + e.message, "er"); } finally { this.reader.releaseLock(); }
+      if (!this.alive) break;
+    }
+  }
+  write(s) { return this.writer.write(new TextEncoder().encode(s)); }
+  async close() {
+    this.alive = false;
+    try { await this.reader?.cancel(); } catch { }
+    try { this.writer.releaseLock(); } catch { }
+    try { await this.port.close(); } catch { }
+  }
+}
+class SimLink {
+  async open(parser) { this.dev = new SimDevice(bytes => parser.feed(bytes)); }
+  write(s) { s.split(/[\r\n]+/).filter(Boolean).forEach(l => this.dev.cmd(l)); }
+  async close() { this.dev.stop(); }
+}
+
+/* =========================================================================
+   USB-CAN V6.0 (宿讯 CAN_LIN_Tool) — cổng COM ảo USB CDC
+   CAN 20 byte: 01 | ID chuẩn (4, LE) | ID mở rộng (4, LE) | loại ID | loại khung | DLC | 8 byte dữ liệu
+   LIN 13 byte: 02 | DLC | ID | 8 byte dữ liệu | checksum | 01 classic / 02 enhanced / FF sai
+   Lệnh: 03 01 bitrate · 03 02 bộ lọc · 03 05 lưu flash · 06 01/02 bật/tắt 120 Ω · 06 03/04 LIN master/slave · 04 01 bitrate LIN · 10 đọc ID
+   Lớp này dịch lệnh X của CAN-C6 Studio sang byte của thiết bị, nên mọi tab dùng lại được.
+   ========================================================================= */
+const V6_CLK = 72000000;                    // xung CAN của MCU Artery trong thiết bị
+function v6Timing(br, sp = 875) {           // tìm BRP / BS1 / BS2 gần điểm lấy mẫu nhất
+  let best = null;
+  for (let tq = 25; tq >= 8; tq--) {
+    if (V6_CLK % (br * tq)) continue;
+    const brp = V6_CLK / (br * tq); if (brp < 1 || brp > 1024) continue;
+    let bs2 = Math.round(tq * (1000 - sp) / 1000); if (bs2 < 1) bs2 = 1;
+    const bs1 = tq - 1 - bs2; if (bs1 < 1 || bs1 > 16 || bs2 > 8) continue;
+    const err = Math.abs((1 + bs1) * 1000 / tq - sp);
+    if (!best || err < best.err) best = { brp, bs1, bs2, sjw: 1, err };
+  }
+  return best;
+}
+function linPid(id) { const b = i => (id >> i) & 1; return id | ((b(0) ^ b(1) ^ b(2) ^ b(4)) << 6) | ((1 ^ (b(1) ^ b(3) ^ b(4) ^ b(5))) << 7); }
+function linChecksum(id, data, enhanced) {
+  let s = enhanced ? linPid(id) : 0;
+  for (const d of data) { s += d; if (s > 0xFF) s -= 0xFF; }
+  return (~s) & 0xFF;
+}
+class UsbCanV6Link {
+  constructor(emu) { this.emu = emu; }
+  async open(parser) {
+    this.p = parser; this.buf = new Uint8Array(0); this.t0 = performance.now(); this.q = []; this.busy = false;
+    this.st = { br: 0, term: 0, run: true, rx: 0, tx: 0, ns: 0, lost: 0, load: 0 }; this.per = {}; this.uid = "";
+    if (this.emu) this.emu.onData = d => this.feed(d);
+    else {
+      this.port = await requestPortAny();
+      await this.port.open({ baudRate: 115200, bufferSize: 65536 });   // CDC: tốc độ COM không có tác dụng
+      this.writer = this.port.writable.getWriter(); this.alive = true; this.loop();
+    }
+    this.timer = setInterval(() => this.status(), 500);
+    this.uidWait = true; this.cfg([0x10]);                             // đọc ID duy nhất (chỉ nhận 1 gói trả lời)
+  }
+  async loop() {
+    while (this.alive && this.port.readable) {
+      this.reader = this.port.readable.getReader();
+      try { for (;;) { const { value, done } = await this.reader.read(); if (done) break; this.feed(value); } }
+      catch (e) { con("Lỗi đọc: " + e.message, "er"); } finally { this.reader.releaseLock(); }
+      if (!this.alive) break;
+    }
+  }
+  async close() {
+    clearInterval(this.timer); Object.values(this.per).forEach(clearInterval); this.per = {};
+    if (this.emu) { this.emu.stop(); return; }
+    this.alive = false;
+    try { await this.reader?.cancel(); } catch { }
+    try { this.writer.releaseLock(); } catch { }
+    try { await this.port.close(); } catch { }
+  }
+  raw(arr) { const u = Uint8Array.from(arr); if (this.emu) this.emu.write(u); else this.writer.write(u); }
+  cfg(arr) { this.q.push(arr); this.pump(); }                          // lệnh cấu hình: cách nhau 15 ms
+  pump() {
+    if (this.busy || !this.q.length) return;
+    this.busy = true; this.raw(this.q.shift());
+    setTimeout(() => { this.busy = false; this.pump(); }, 15);
+  }
+  us() { return Math.floor((performance.now() - this.t0) * 1000) >>> 0; }
+  line(s) { this.p.feed(new TextEncoder().encode(s + "\n")); }
+  pkt(type, pay) {
+    const L = pay.length, pk = new Uint8Array(4 + L); pk[0] = 0xA5; pk[1] = type; pk[2] = L; pk.set(pay, 3);
+    let s = 0; for (let i = 1; i < 3 + L; i++) s = (s + pk[i]) & 255; pk[3 + L] = s; this.p.feed(pk);
+  }
+  canOut(dir, id, ext, rtr, data) {
+    const pay = [0, (ext ? 1 : 0) | (rtr ? 2 : 0) | (dir === "T" ? 0x20 : 0)], ts = this.us();
+    for (let i = 0; i < 4; i++) pay.push((ts >>> (8 * i)) & 255); for (let i = 0; i < 4; i++) pay.push((id >>> (8 * i)) & 255);
+    pay.push(data.length, ...(rtr ? [] : data)); this.pkt(1, pay);
+    const n = rtr ? 0 : data.length, bits = ext ? 67 + 8 * n + ((54 + 8 * n) / 5 | 0) : 47 + 8 * n + ((34 + 8 * n) / 5 | 0);
+    if (this.st.br) this.st.ns += bits * 1e9 / this.st.br;
+  }
+  linOut(dir, id, dlc, data, crc, stt) {
+    const ts = this.us(), d8 = data.concat(Array(8).fill(0)).slice(0, 8);
+    this.pkt(2, [dir === "T" ? 1 : 0, ts & 255, (ts >>> 8) & 255, (ts >>> 16) & 255, (ts >>> 24) & 255, id, dlc, ...d8, crc, stt]);
+  }
+  feed(chunk) {
+    const n = new Uint8Array(this.buf.length + chunk.length); n.set(this.buf); n.set(chunk, this.buf.length);
+    const b = n; let i = 0;
+    while (i < b.length) {
+      const h = b[i];
+      if (h === 0x01) {
+        if (b.length - i < 20) break;
+        const ext = b[i + 9] === 1, o = ext ? 5 : 1;
+        const id = (b[i + o] | (b[i + o + 1] << 8) | (b[i + o + 2] << 16) | (b[i + o + 3] << 24)) >>> 0;
+        if (b[i + 9] <= 1 && b[i + 10] <= 1 && b[i + 11] <= 8 && id <= (ext ? 0x1FFFFFFF : 0x7FF)) {
+          const rtr = b[i + 10] === 1, dlc = b[i + 11];
+          if (this.st.run) { this.st.rx++; this.canOut("R", id & (ext ? 0x1FFFFFFF : 0x7FF), ext, rtr, Array.from(b.subarray(i + 12, i + 12 + dlc))); }
+          i += 20; continue;
+        }
+        i++; continue;
+      }
+      if (h === 0x02) {
+        if (b.length - i < 13) break;
+        const dlc = b[i + 1], st = b[i + 12];
+        if (dlc <= 8 && b[i + 2] <= 0x3F && (st === 0 || st === 1 || st === 2 || st === 0xFF)) {
+          this.linOut("R", b[i + 2], dlc, Array.from(b.subarray(i + 3, i + 3 + dlc)), b[i + 11], st); i += 13; continue;
+        }
+        i++; continue;
+      }
+      if (h === 0x10 && this.uidWait) {
+        if (b.length - i < 20) break;
+        this.uidWait = false;
+        this.uid = Array.from(b.subarray(i + 2, i + 6), x => H(x, 2)).join("");
+        this.ver = Array.from(b.subarray(i + 6, i + 10), x => H(x, 2)).join(" ");
+        this.info(); i += 20; continue;
+      }
+      i++;                                                             // byte lạ: bỏ qua để tự đồng bộ lại
+    }
+    this.buf = b.slice(i);
+  }
+  info() {
+    this.line(`I {"dev":"USB-CAN V6.0","fw":"CAN_LIN_Tool V6","hw":"V6","sn":"${this.uid || "?"}","ch":1,"fd":[],"lin":1,"bin":1,"kind":"V6","uptime":${Math.floor((performance.now() - this.t0) / 1000)}}`);
+  }
+  status() {
+    const s = this.st; s.load = Math.min(1000, Math.round(s.ns / 0.5e9 * 1000)); s.ns = 0;
+    this.line(`S 0 ${s.run ? "RUN" : "STOP"} 0 0 ${s.load} ${s.rx} ${s.tx} 0 ${s.lost} ${s.br} N ${s.term} 0 V`);
+  }
+  sendCan(id, ext, rtr, data) {
+    const f = [1, 0, 0, 0, 0, 0, 0, 0, 0, ext ? 1 : 0, rtr ? 1 : 0, data.length, ...data.concat(Array(8).fill(0)).slice(0, 8)], o = ext ? 5 : 1;
+    for (let i = 0; i < 4; i++) f[o + i] = (id >>> (8 * i)) & 255;
+    this.raw(f); this.st.tx++; this.canOut("T", id, ext, rtr, rtr ? [] : data);
+  }
+  write(s) { s.split(/[\r\n]+/).map(x => x.trim()).filter(Boolean).forEach(l => this.cmd(l)); }
+  cmd(l) {
+    const a = l.split(/\s+/), op = a[0], ok = () => this.line("K " + op), no = w => this.line(`N ${op} ${w}`);
+    const le32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+    if (op === "X1") { ok(); this.info(); return; }
+    if (op === "X0" || op === "XM" || op === "XZ" || op === "XH" || op === "XR") return ok();
+    if (op === "XI") return this.info();
+    if (op === "XS" && a.length === 1) return this.status();
+    if (["XO", "XC", "XA", "XT", "XF", "XS", "XP"].includes(op) && +a[1] !== 0 && op !== "XP") return no("NOCH");
+    switch (op) {
+      case "XO": {
+        const br = +a[2], t = v6Timing(br);
+        if (br < 20000 || br > 1000000 || !t) return no("BITRATE");
+        this.cfg([3, 1, ...le32(Math.round(br / 1000)), t.brp & 255, t.brp >> 8, t.sjw - 1, t.bs1 - 1, t.bs2 - 1]);
+        this.st.br = br; this.st.run = true; this.st.rx = this.st.tx = 0;
+        if (a[3] && a[3] !== "N") this.line("W USB-CAN V6.0 không có chế độ Listen-only/Self-test: thiết bị luôn ở Normal, có gửi ACK trên bus.");
+        if (a[4] && +a[4]) return no("NOFD");
+        return ok();
+      }
+      case "XC": this.st.run = false; this.line("W USB-CAN V6.0 không tắt được CAN; phần mềm chỉ ngừng hiển thị khung nhận."); return ok();
+      case "XA": this.line("W USB-CAN V6.0 không hỗ trợ tự dò bitrate (thiết bị luôn ACK nên dò thử sẽ gây khung lỗi trên bus)."); this.line("A 0 0 0"); return;
+      case "XT": this.cfg([6, a[2] === "1" ? 1 : 2]); this.st.term = a[2] === "1" ? 1 : 0; return ok();
+      case "XF":
+        if (a[2] === "off") { this.cfg([3, 2, 3]); return ok(); }
+        {
+          const id = parseInt(a[2], 16) >>> 0, mk = parseInt(a[3], 16) >>> 0, ext = a[4] === "X" ? 1 : 0;
+          this.cfg([3, 2, 0, 0, 1, ext, ...le32(id), ...le32(mk), 1]);      // nhóm 0, chế độ mặt nạ
+          for (let k = 1; k < 14; k++) this.cfg([3, 2, 0, k, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+          this.cfg([3, 2, 6]);
+        }
+        return ok();
+      case "XS": {
+        if (a.some((x, i) => i >= 6 && (x === "F" || x === "FB"))) return no("NOFD");
+        const ext = a[3] === "X", rtr = a[4] === "R", dlc = Math.min(8, +a[5]);
+        const data = rtr ? [] : parseHexData(a[6] || "").concat(Array(8).fill(0)).slice(0, dlc);
+        this.sendCan(parseInt(a[2], 16) & (ext ? 0x1FFFFFFF : 0x7FF), ext, rtr, rtr ? Array(dlc).fill(0) : data);
+        return ok();
+      }
+      case "XP": {                                                     // thiết bị không có bảng gửi chu kỳ trực tuyến → PC phát
+        const slot = a[1], ms = +a[2]; clearInterval(this.per[slot]); delete this.per[slot];
+        if (ms > 0) {
+          if (a.slice(8).some(x => x === "F" || x === "FB")) return no("NOFD");
+          const ext = a[5] === "X", dlc = Math.min(8, +a[6]), data = parseHexData(a[7] || "").concat(Array(8).fill(0)).slice(0, dlc), id = parseInt(a[4], 16);
+          this.per[slot] = setInterval(() => this.sendCan(id, ext, false, data), Math.max(1, ms));
+        }
+        return ok();
+      }
+      case "XV": this.cfg([3, 5]); this.line("W Đã gửi lệnh lưu bitrate CAN vào flash của USB-CAN V6.0."); return ok();
+      case "XLM": this.cfg([6, a[1] === "1" ? 3 : 4]); return ok();
+      case "XLB": this.cfg([4, 1, ...le32(+a[1])]); return ok();
+      case "XLS": {
+        const id = parseInt(a[1], 16) & 0x3F, dlc = Math.min(8, +a[2]), data = parseHexData(a[3] || "").concat(Array(8).fill(0)).slice(0, 8), typ = a[4] === "1" ? 1 : 2;
+        this.raw([2, dlc, id, ...data, 0, typ]);
+        this.linOut("T", id, dlc, data.slice(0, dlc), dlc ? linChecksum(id, data.slice(0, dlc), typ === 2) : 0, typ);
+        return ok();
+      }
+    }
+    no("UNSUP");
+  }
+}
+/* Bộ giả lập USB-CAN V6.0 ở mức byte — để thử phần mềm khi chưa cắm thiết bị.
+   Bus giả: CAN 500 kbit/s (node CANopen 1 + ECU J1939), LIN 19200 với slave ID 0x10 và 0x11. */
+class V6Emu {
+  constructor() { this.br = 500000; this.t0 = performance.now(); this.last = {}; this.n = 0; this.timer = setInterval(() => this.tick(), 5); this.linBaud = 19200; this.linMaster = true; }
+  stop() { clearInterval(this.timer); }
+  out(arr) {                                                           // cố tình chia gói ngẫu nhiên như USB thật
+    const u = Uint8Array.from(arr); if (!this.onData) return;
+    const k = Math.random() < 0.3 ? 1 + Math.floor(Math.random() * (u.length - 1)) : u.length;
+    this.onData(u.subarray(0, k)); if (k < u.length) this.onData(u.subarray(k));
+  }
+  write(u) {
+    const b = Array.from(u);
+    if (b[0] === 0x10) return this.out([0x10, 0, 0x41, 0x89, 0x81, 0x29, 0, 0, 6, 0, ...Array(10).fill(0)]);
+    if (b[0] === 3 && b[1] === 1) { this.br = (b[2] | (b[3] << 8)) * 1000; return; }
+    if (b[0] === 4 && b[1] === 1) { this.linBaud = b[2] | (b[3] << 8) | (b[4] << 16); return; }
+    if (b[0] === 6 && (b[1] === 3 || b[1] === 4)) { this.linMaster = b[1] === 3; return; }
+    if (b[0] === 1 && b.length >= 20 && this.br === 500000) {          // node 1 trả lời SDO đọc 1000h
+      const id = b[1] | (b[2] << 8);
+      if (b[9] === 0 && id === 0x601 && b[12] === 0x40) setTimeout(() => this.can(0x581, false, [0x43, b[13], b[14], b[15], 0x91, 0x01, 0x0F, 0x00]), 3);
+      return;
+    }
+    if (b[0] === 2 && b.length >= 13 && this.linMaster && this.linBaud === 19200) {
+      const dlc = b[1], id = b[2];
+      if (dlc === 0 && (id === 0x10 || id === 0x11)) {
+        const d = id === 0x10 ? [0x5A, this.n & 255, 0x00, 0x80, 0x12, 0x34, 0x00, 0xFF] : [0x01, 0x02, 0x03, 0x04, 0, 0, 0, 0];
+        setTimeout(() => this.out([2, 8, id, ...d, linChecksum(id, d, true), 2]), 8);
+      }
+    }
+  }
+  can(id, ext, data) {
+    if (this.br !== 500000) return;                                    // sai bitrate: thiết bị không nhận được gì
+    const f = [1, 0, 0, 0, 0, 0, 0, 0, 0, ext ? 1 : 0, 0, data.length, ...data.concat(Array(8).fill(0)).slice(0, 8)], o = ext ? 5 : 1;
+    for (let i = 0; i < 4; i++) f[o + i] = (id >>> (8 * i)) & 255;
+    this.out(f);
+  }
+  every(k, ms) { const t = performance.now(); if (!this.last[k] || t - this.last[k] >= ms) { this.last[k] = t; return true; } return false; }
+  tick() {
+    const s = (performance.now() - this.t0) / 1000;
+    if (this.every("sync", 100)) { this.n++; this.can(0x080, false, []); this.can(0x181, false, [this.n & 255, 0x00, 0x12, 0x34]); }
+    if (this.every("hb", 1000)) this.can(0x701, false, [0x05]);
+    if (this.every("eec1", 50)) { const r = Math.round((1300 + 400 * Math.sin(s / 4)) / 0.125); this.can(0x0CF00400, true, [0xF1, 155, 165, r & 255, r >> 8, 0, 0xFF, 0xFF]); }
+    if (this.every("et1", 1000)) this.can(0x18FEEE00, true, [126, 80, 0x60, 0x2E, 0xFF, 0xFF, 0xFF, 0xFF]);
+    if (this.every("lin", 500) && this.linBaud === 19200) {            // master khác trên bus LIN gửi khung ID 0x21
+      const d = [Math.round(50 + 40 * Math.sin(s)) & 255, 0x01, 0x00, 0x00];
+      this.out([2, 4, 0x21, ...d, 0, 0, 0, 0, linChecksum(0x21, d, true), 2]);
+    }
+  }
+}
+
+/* =========================================================================
+   Trạng thái ứng dụng
+   ========================================================================= */
+const App = {
+  link: null, ext: false, sim: false, info: null,
+  ch: [0, 1, 2, 3].map(i => ({ state: "STOP", tec: 0, rec: 0, load: 0, rx: 0, tx: 0, err: 0, lost: 0, br: [500000, 250000, 500000, 500000][i], dbr: i > 1 ? 2000000 : 0, fdCap: i > 1, mode: "L", term: 0, loadHist: [] })),
+  frames: [], total: 0, rateCnt: 0, rate: 0, paused: false,
+  rec: null, fixed: new Map(), tsHigh: 0, tsLast: 0, t0: performance.now(),
+  waitInfo: null
+};
+const MAXF = 200000;
+
+function con(msg, cls = "") {
+  const c = $("#console"); const d = document.createElement("div");
+  d.className = cls; d.textContent = msg; c.appendChild(d);
+  while (c.childNodes.length > 400) c.removeChild(c.firstChild);
+  c.scrollTop = c.scrollHeight;
+}
+
+async function connect(sim) {
+  await disconnect();
+  App.devType = $("#devType").value;
+  App.link = App.devType === "v6" ? new UsbCanV6Link(sim ? new V6Emu() : null) : (sim ? new SimLink() : new SerialLink()); App.sim = sim;
+  App.parser = new StreamParser(onLine, onBin);
+  try { await App.link.open(App.parser); }
+  catch (e) {
+    App.link = null;
+    if (e.name === "NotFoundError") { con("Chưa chọn thiết bị", "wa"); return; }
+    con("Không mở được cổng: " + e.message, "er"); showBanner("Không mở được cổng: " + e.message); return;
+  }
+  $("#btnDis").disabled = false; Wake.on(); $("#noSerial").style.display = "none";
+  App.ext = false; App.info = null;
+  App.link.write("\r\r");
+  const ask = ms => new Promise(res => { App.waitInfo = res; App.link.write("X1\r"); setTimeout(() => res(false), ms); });
+  let got = await ask(900);
+  if (!got && !sim && App.devType !== "v6") { await new Promise(r => setTimeout(r, 1200)); App.link.write("\r\r"); got = await ask(900); }  // ESP32-C6 có thể vừa reset do DTR/RTS
+  App.waitInfo = null;
+  if (got) {
+    App.ext = true; App.link.write("XS\r");
+    App.bin = !!(App.info && App.info.bin) && $("#binMode").checked; App.link.write(App.bin ? "XM 1\r" : "XM 0\r");
+  }
+  else { App.ext = false; App.link.write("V\r"); con("Không có phản hồi giao thức X → dùng SLCAN chuẩn (1 kênh).", "wa"); }
+  $("#dLink").className = "dot ok";
+  $("#sLink").textContent = (App.devType === "v6" ? "USB-CAN V6.0" : (App.ext ? "CAN-C6" : "SLCAN")) + (sim ? " · mô phỏng" : "");
+  applyDevice();
+  $("#fMode").textContent = (sim ? "MÔ PHỎNG · " : "") + (App.ext ? (App.bin ? "Giao thức X nhị phân" : "Giao thức X chữ") : "SLCAN chuẩn");
+  renderChCards();
+}
+async function disconnect() {
+  if (!App.link) return;
+  try { if (App.ext) App.link.write("X0\r"); } catch { }
+  await App.link.close(); App.link = null; Wake.off();
+  $("#btnDis").disabled = true; $("#dLink").className = "dot"; $("#sLink").textContent = "Chưa kết nối";
+  App.ch.forEach(c => c.state = "STOP"); updateChips();
+}
+function cmd(s) { if (!App.link) { con("Chưa kết nối", "er"); return; } con("› " + s, "mu"); App.link.write(s + "\r"); }
+
+/* ---------- Nhận dòng từ thiết bị ---------- */
+function extTs(raw) {          // mở rộng timestamp 32 bit µs
+  if (raw < App.tsLast && App.tsLast - raw > 0x80000000) App.tsHigh++;
+  App.tsLast = raw;
+  return (App.tsHigh * 4294967296 + raw) / 1e6;
+}
+function onBin(type, p) {
+  if (type === 2 && p.length >= 17) { LIN.add({ dir: p[0] ? "T" : "R", t: extTs(u32(p, 1)), id: p[5], dlc: p[6], data: Array.from(p.subarray(7, 7 + p[6])), crc: p[15], st: p[16] }); return; }
+  if (type !== 1 || p.length < 11) return;
+  const fl = p[1], dlc = p[10], n = p.length - 11;
+  addFrame({ ch: p[0], t: extTs(u32(p, 2)), dir: fl & 0x20 ? "T" : "R", id: u32(p, 6), ext: !!(fl & 1), rtr: !!(fl & 2), fd: !!(fl & 4), brs: !!(fl & 8), esi: !!(fl & 16), dlc, data: Array.from(p.subarray(11, 11 + n)) });
+}
+function onLine(l) {
+  const k = l[0];
+  if (k === "M" && l[1] === " ") {
+    const p = l.split(" "), fm = p[5];
+    const f = { ch: +p[1], t: extTs(parseInt(p[2], 16)), dir: p[3], id: parseInt(p[4], 16), ext: fm[0] === "X", rtr: fm[1] === "R", fd: fm.includes("F"), brs: fm.includes("B"), esi: fm.includes("E"), dlc: +p[6] };
+    f.data = f.rtr || p[7] === "-" ? [] : parseHexData(p[7] || "");
+    addFrame(f); if ($("#conFrames").checked) con(l); return;
+  }
+  if (k === "S" && l[1] === " ") {
+    const p = l.split(" "), c = App.ch[+p[1]]; if (!c) return;
+    Object.assign(c, { state: p[2], tec: +p[3], rec: +p[4], load: +p[5] / 10, rx: +p[6], tx: +p[7], err: +p[8], lost: +p[9], br: +p[10], mode: p[11], term: +p[12] });
+    if (p.length > 13) { c.dbr = +p[13]; c.fdCap = p[14] === "F"; c.kind = p[14]; }
+    c.loadHist.push(c.load); if (c.loadHist.length > 120) c.loadHist.shift();
+    updateChips(); return;
+  }
+  if (k === "E" && l[1] === " ") {
+    const p = l.split(" ");
+    addFrame({ ch: +p[1], t: extTs(parseInt(p[2], 16)), dir: "E", ev: p[3], id: -1, data: [], dlc: 0 }); return;
+  }
+  if (k === "I" && l[1] === " ") {
+    try { App.info = JSON.parse(l.slice(2)); } catch { }
+    renderInfo(); if (App.waitInfo) App.waitInfo(true); con(l); return;
+  }
+  if (k === "A" && l[1] === " ") {
+    const p = l.split(" "), c = +p[1], br = +p[2], dbr = +(p[3] || 0);
+    con(br ? `Tự dò CH${c}: ${brTxt(br)}bit/s${App.ch[c].fdCap ? (dbr ? ` · pha dữ liệu ${brTxt(dbr)}bit/s` : " · không thấy khung FD (hoặc không dò được pha dữ liệu)") : ""}` : `Tự dò CH${c}: không tìm thấy (bus im lặng hoặc tốc độ lạ)`, br ? "ok" : "wa");
+    if (br) { App.ch[c].br = br; if (dbr) App.ch[c].dbr = dbr; renderChCards(); }
+    return;
+  }
+  if (k === "K") { con(l, "ok"); return; }
+  if (k === "N" && l[1] === " ") { con("Thiết bị từ chối: " + l, "er"); return; }
+  if (k === "W" && l[1] === " ") { con("⚠ " + l.slice(2), "wa"); return; }
+  if (l === "\x07") { con("SLCAN: lỗi lệnh (BEL)", "er"); return; }
+  if (/^[tTrRdDbB][0-9A-Fa-f]/.test(l)) {              // SLCAN chuẩn + FD (d D b B)
+    const c0 = l[0], ext = "TRDB".includes(c0), rtr = c0 === "r" || c0 === "R", fd = "dDbB".includes(c0), n = ext ? 8 : 3;
+    const dlc = parseInt(l[1 + n], 16), len = rtr ? 0 : (fd ? DLC2LEN[dlc] : dlc);
+    addFrame({ ch: 0, t: (performance.now() - App.t0) / 1000, dir: "R", id: parseInt(l.substr(1, n), 16), ext, rtr, fd, brs: c0 === "b" || c0 === "B", dlc, data: parseHexData(l.substr(2 + n, len * 2)) });
+    return;
+  }
+  con(l);
+}
+
+/* ---------- Lưu khung + phân phối cho các bộ giải mã ---------- */
+function addFrame(f) {
+  App.frames.push(f); App.total++; App.rateCnt++;
+  if (App.frames.length > MAXF) App.frames.splice(0, 50000);
+  if (App.rec && App.rec.length < 2e6) App.rec.push(f);
+  if (f.dir === "E") return;
+  const key = f.ch + ":" + (f.ext ? "x" : "s") + (f.fd ? "f" : "") + f.id;
+  let e = App.fixed.get(key);
+  if (!e) { e = { f, n: 0, first: f.t, last: f.t, dts: [] }; App.fixed.set(key, e); }
+  else { const dt = (f.t - e.last) * 1000; e.dts.push(dt); if (e.dts.length > 50) e.dts.shift(); e.dt = dt; }
+  e.f = f; e.n++; e.last = f.t;
+  CO.onFrame(f); J.onFrame(f); DBC.onFrame(f); SDO.onFrame(f);
+}
+
+/* =========================================================================
+   Giải thích khung (cột "Diễn giải")
+   ========================================================================= */
+function protoFor(f) {
+  const p = $("#pr" + f.ch)?.value || "auto";
+  if (p === "auto") return f.ext ? "j" : "co";
+  return p;
+}
+function interp(f) {
+  if (f.dir === "E") return "⚠ " + (EVTXT[f.ev] || f.ev);
+  const d = DBC.describe(f); if (d) return d;
+  const p = protoFor(f);
+  if (f.fd) return `CAN FD${f.brs ? " · BRS" : ""}${f.esi ? " · ESI" : ""} · ${f.data.length} byte`;
+  if (p === "co") return CO.interp(f);
+  if (p === "j") return J.interp(f);
+  return "";
+}
+const EVTXT = { BUSERR: "Lỗi bus (bit/stuff/form/CRC/ACK)", ARBLOST: "Thua phân xử", RXOVR: "Tràn bộ đệm nhận", BUSOFF: "BUS-OFF", EPASS: "Error-Passive", EWARN: "Cảnh báo lỗi (≥96)", ACTIVE: "Trở lại Error-Active", RECOVERED: "Đã phục hồi Bus-Off", TXFAIL: "Gửi thất bại", QFULL: "Hàng đợi đầy" };
+
+/* =========================================================================
+   CANopen (CiA 301)
+   ========================================================================= */
+const NMT_STATE = { 0: "Bootup", 4: "Stopped", 5: "Operational", 127: "Pre-operational" };
+const NMT_CMD = { 1: "Start", 2: "Stop", 128: "Pre-Op", 129: "Reset node", 130: "Reset comm" };
+const SDO_ABORT = { 0x05030000: "Bit toggle không đổi", 0x05040000: "Hết thời gian SDO", 0x05040001: "Lệnh không hợp lệ", 0x06010000: "Không hỗ trợ truy cập", 0x06010001: "Chỉ ghi", 0x06010002: "Chỉ đọc", 0x06020000: "Object không tồn tại", 0x06040041: "Không map PDO được", 0x06070010: "Sai độ dài kiểu dữ liệu", 0x06090011: "Sub-index không tồn tại", 0x06090030: "Giá trị ngoài phạm vi", 0x08000000: "Lỗi chung", 0x08000020: "Không lưu được dữ liệu", 0x08000022: "Không truy cập ở trạng thái hiện tại" };
+const EMCY_CLS = c => ({ 0x00: "Không lỗi / reset", 0x10: "Lỗi chung", 0x20: "Dòng điện", 0x21: "Dòng phía vào", 0x22: "Dòng bên trong", 0x23: "Dòng phía ra", 0x30: "Điện áp", 0x31: "Điện áp nguồn", 0x32: "Điện áp trong", 0x33: "Điện áp ra", 0x40: "Nhiệt độ", 0x41: "Nhiệt độ môi trường", 0x42: "Nhiệt độ thiết bị", 0x50: "Phần cứng", 0x60: "Phần mềm", 0x70: "Module bổ sung", 0x80: "Truyền thông", 0x81: "Truyền thông (CAN)", 0x82: "Giao thức", 0x90: "Lỗi ngoài", 0xF0: "Chức năng bổ sung", 0xFF: "Riêng của thiết bị" }[c >> 8] || "—");
+const CO = {
+  nodes: new Map(), emcy: [],
+  node(ch, n) { const k = ch + ":" + n; if (!this.nodes.has(k)) this.nodes.set(k, { ch, n, state: "?", hb: 0, hbP: 0, name: "", type: "", emcy: "" }); return this.nodes.get(k); },
+  onFrame(f) {
+    if (f.ext || f.fd || protoFor(f) !== "co" || f.dir !== "R") return;
+    const fn = f.id & 0x780, n = f.id & 0x7F;
+    if (fn === 0x700 && n && f.dlc >= 1) {
+      const o = this.node(f.ch, n); if (o.hb) o.hbP = (f.t - o.hb) * 1000; o.hb = f.t; o.state = NMT_STATE[f.data[0] & 0x7F] || H(f.data[0], 2);
+    } else if (fn === 0x80 && n && f.dlc >= 3) {
+      const code = u16(f.data, 0), o = this.node(f.ch, n);
+      o.emcy = H(code, 4);
+      this.emcy.unshift({ t: f.t, n, code, reg: f.data[2], mfr: f.data.slice(3) }); if (this.emcy.length > 200) this.emcy.pop();
+    }
+  },
+  interp(f) {
+    if (f.ext) return "";
+    const id = f.id, d = f.data, fn = id & 0x780, n = id & 0x7F;
+    if (id === 0) return `NMT ${NMT_CMD[d[0]] || H(d[0], 2)} → ${d[1] ? "node " + d[1] : "tất cả"}`;
+    if (id === 0x80) return "SYNC" + (f.dlc ? " cnt=" + d[0] : "");
+    if (id === 0x100) return "TIME";
+    if (id === 0x7E5 || id === 0x7E4) return "LSS " + (id === 0x7E5 ? "master→" : "←slave") + " cs=" + H(d[0], 2);
+    if (!n) return "";
+    switch (fn) {
+      case 0x080: return `EMCY n${n} ${H(u16(d, 0), 4)} (${EMCY_CLS(u16(d, 0))}) reg=${H(d[2], 2)}`;
+      case 0x180: case 0x280: case 0x380: case 0x480: return `TPDO${(fn - 0x100) >> 7} n${n}`;
+      case 0x200: case 0x300: case 0x400: case 0x500: return `RPDO${(fn - 0x180) >> 7} n${n}`;
+      case 0x580: return "SDO ← n" + n + " " + sdoTxt(d, true);
+      case 0x600: return "SDO → n" + n + " " + sdoTxt(d, false);
+      case 0x700: return `Heartbeat n${n}: ${NMT_STATE[d[0] & 0x7F] || H(d[0], 2)}`;
+    }
+    return "";
+  }
+};
+function sdoTxt(d, resp) {
+  const cs = d[0], ccs = cs >> 5, obj = `${H(u16(d, 1), 4)}:${H(d[3], 2)}`;
+  if (cs === 0x80) { const c = u32(d, 4); return `ABORT ${obj} ${H(c, 8)} ${SDO_ABORT[c] || ""}`; }
+  if (!resp) {
+    if (ccs === 2) return "Đọc " + obj;
+    if (ccs === 1) return "Ghi " + obj + ((cs & 2) ? " = " + hexBytes(d.slice(4, 8 - ((cs >> 2) & 3))) : " (phân đoạn)");
+    if (ccs === 3) return "Yêu cầu đoạn t=" + ((cs >> 4) & 1);
+    if (ccs === 0) return "Đoạn ghi";
+  } else {
+    if (ccs === 2) return "Trả lời đọc " + obj + ((cs & 2) ? " = " + hexBytes(d.slice(4, 8 - ((cs >> 2) & 3))) : ` (phân đoạn, ${u32(d, 4)} byte)`);
+    if (ccs === 3) return "Xác nhận ghi " + obj;
+    if (ccs === 0) return "Đoạn dữ liệu" + ((cs & 1) ? " (cuối)" : "");
+  }
+  return "cs=" + H(cs, 2);
+}
+
+/* ---------- SDO client (expedited + segmented upload, expedited download) ---------- */
+const SDO = {
+  p: null,
+  onFrame(f) { if (this.p && f.dir === "R" && !f.ext && f.ch === this.p.ch && f.id === 0x580 + this.p.node) this.p.h(f.data); },
+  tx(ch, node, d) { sendFrame(ch, 0x600 + node, false, false, d); },
+  run(ch, node, first, handler, tmo = 1000) {
+    return new Promise((res, rej) => {
+      if (this.p) return rej(new Error("SDO đang bận"));
+      if (!App.link) return rej(new Error("Chưa kết nối"));
+      if (App.ch[ch].mode === "L") return rej(new Error(`Kênh ${ch} đang Listen-only – chuyển sang Normal để gửi SDO`));
+      if (App.ch[ch].state === "STOP") return rej(new Error(`Kênh ${ch} đang đóng`));
+      let timer;
+      const done = (e, v) => { clearTimeout(timer); this.p = null; e ? rej(e) : res(v); };
+      const arm = () => { clearTimeout(timer); timer = setTimeout(() => done(new Error("Hết thời gian (không có phản hồi)")), tmo); };
+      this.p = { ch, node, h: d => { if (d[0] === 0x80) { const c = u32(d, 4); return done(new Error(`ABORT ${H(c, 8)} ${SDO_ABORT[c] || ""}`)); } handler(d, done, arm); } };
+      arm(); this.tx(ch, node, first);
+    });
+  },
+  upload(ch, node, idx, sub, tmo) {
+    const buf = []; let tog = 0, size = -1;
+    return this.run(ch, node, [0x40, idx & 255, idx >> 8, sub, 0, 0, 0, 0], (d, done, arm) => {
+      const cs = d[0];
+      if ((cs & 0xE0) === 0x40) {
+        if (u16(d, 1) !== idx || d[3] !== sub) return;
+        if (cs & 2) { const n = (cs & 1) ? 4 - ((cs >> 2) & 3) : 4; return done(null, d.slice(4, 4 + n)); }
+        if (cs & 1) size = u32(d, 4);
+        arm(); this.tx(ch, node, [0x60, 0, 0, 0, 0, 0, 0, 0]);
+      } else if ((cs & 0xE0) === 0x00) {
+        if (((cs >> 4) & 1) !== tog) return done(new Error("Sai bit toggle"));
+        const n = 7 - ((cs >> 1) & 7); buf.push(...d.slice(1, 1 + n));
+        if (cs & 1) return done(null, size >= 0 ? buf.slice(0, size) : buf);
+        tog ^= 1; arm(); this.tx(ch, node, [0x60 | (tog << 4), 0, 0, 0, 0, 0, 0, 0]);
+      }
+    }, tmo);
+  },
+  download(ch, node, idx, sub, bytes) {
+    const n = bytes.length; if (n < 1 || n > 4) return Promise.reject(new Error("Chỉ hỗ trợ 1–4 byte"));
+    const d = [0x23 | ((4 - n) << 2), idx & 255, idx >> 8, sub, 0, 0, 0, 0]; bytes.forEach((b, i) => d[4 + i] = b);
+    return this.run(ch, node, d, (r, done) => { if (r[0] === 0x60) done(null, true); });
+  }
+};
+function sdoDecode(b, t) {
+  const v = Uint8Array.from(b), dv = new DataView(v.buffer);
+  const need = { u8: 1, i8: 1, u16: 2, i16: 2, u32: 4, i32: 4 }[t];
+  if (need && v.length < need) return hexBytes(v);
+  switch (t) {
+    case "u8": return dv.getUint8(0); case "i8": return dv.getInt8(0);
+    case "u16": return dv.getUint16(0, true); case "i16": return dv.getInt16(0, true);
+    case "u32": return dv.getUint32(0, true) + " (0x" + H(dv.getUint32(0, true), 8) + ")"; case "i32": return dv.getInt32(0, true);
+    case "str": return '"' + new TextDecoder().decode(v).replace(/\0+$/, "") + '"';
+  }
+  return hexBytes(v);
+}
+function sdoEncode(s, t) {
+  if (t === "hex") return parseHexData(s);
+  if (t === "str") return [...new TextEncoder().encode(s)];
+  const n = { u8: 1, i8: 1, u16: 2, i16: 2, u32: 4, i32: 4 }[t], v = Number(s.trim().startsWith("0x") ? parseInt(s, 16) : s);
+  const o = []; for (let i = 0; i < n; i++) o.push((v >>> (8 * i)) & 255); return o;
+}
+function sdoLog(msg, cls = "") { const e = $("#sdoLog"), d = document.createElement("div"); d.className = cls; d.textContent = msg; e.prepend(d); }
+
+/* =========================================================================
+   SAE J1939
+   ========================================================================= */
+const PGN_NAME = { 61444: "EEC1", 61443: "EEC2", 65262: "ET1", 65263: "EFL/P1", 65265: "CCVS", 65266: "LFE", 65270: "IC1", 65271: "VEP1", 65253: "HOURS", 65226: "DM1", 65227: "DM2", 60928: "Address Claim", 59904: "Request", 59392: "ACK", 60416: "TP.CM", 60160: "TP.DT", 65260: "VI (VIN)", 65259: "Component ID", 0: "TSC1", 61445: "ETC2", 61442: "ETC1", 65257: "LFC", 65269: "AMB", 65276: "DD" };
+const NA = 1e99;
+const sc8 = (i, k, o = 0) => d => d[i] >= 0xFB ? NA : d[i] * k + o;
+const sc16 = (i, k, o = 0) => d => u16(d, i) >= 0xFB00 ? NA : u16(d, i) * k + o;
+const sc32 = (i, k, o = 0) => d => u32(d, i) >= 0xFB000000 ? NA : u32(d, i) * k + o;
+const SPN = {
+  61444: [[899, "Chế độ mô-men", "", d => (d[0] & 15) === 15 ? NA : d[0] & 15], [512, "Mô-men yêu cầu", "%", sc8(1, 1, -125)], [513, "Mô-men thực tế", "%", sc8(2, 1, -125)], [190, "Tốc độ động cơ", "rpm", sc16(3, 0.125)]],
+  61443: [[91, "Bàn đạp ga", "%", sc8(1, 0.4)], [92, "Tải động cơ", "%", sc8(2, 1)]],
+  65262: [[110, "Nhiệt độ nước làm mát", "°C", sc8(0, 1, -40)], [174, "Nhiệt độ nhiên liệu", "°C", sc8(1, 1, -40)], [175, "Nhiệt độ dầu", "°C", sc16(2, 0.03125, -273)]],
+  65263: [[94, "Áp suất cấp nhiên liệu", "kPa", sc8(0, 4)], [98, "Mức dầu", "%", sc8(2, 0.4)], [100, "Áp suất dầu", "kPa", sc8(3, 4)]],
+  65265: [[84, "Tốc độ xe", "km/h", sc16(1, 1 / 256)]],
+  65266: [[183, "Lưu lượng nhiên liệu", "L/h", sc16(0, 0.05)], [184, "Tiêu hao tức thời", "km/L", sc16(2, 1 / 512)]],
+  65270: [[102, "Áp suất tăng áp", "kPa", sc8(1, 2)], [105, "Nhiệt độ khí nạp", "°C", sc8(2, 1, -40)]],
+  65271: [[168, "Điện áp ắc quy", "V", sc16(4, 0.05)]],
+  65253: [[247, "Tổng giờ chạy", "h", sc32(0, 0.05)]],
+  65269: [[171, "Nhiệt độ môi trường", "°C", sc16(3, 0.03125, -273)]]
+};
+const SPN_DESC = { 110: "Nhiệt độ nước làm mát", 100: "Áp suất dầu động cơ", 190: "Tốc độ động cơ", 91: "Vị trí bàn đạp ga", 168: "Điện áp ắc quy", 94: "Áp suất cấp nhiên liệu", 102: "Áp suất tăng áp", 105: "Nhiệt độ khí nạp", 84: "Tốc độ xe", 175: "Nhiệt độ dầu" };
+const FMI = ["Cao bất thường (mức nặng)", "Thấp bất thường (mức nặng)", "Dữ liệu thất thường", "Điện áp cao / ngắn mạch lên nguồn", "Điện áp thấp / ngắn mạch xuống mass", "Dòng thấp / hở mạch", "Dòng cao / ngắn mạch", "Hệ cơ khí không đáp ứng", "Tần số/chu kỳ bất thường", "Tốc độ cập nhật bất thường", "Tốc độ thay đổi bất thường", "Không xác định nguyên nhân", "Thiết bị hỏng", "Ngoài hiệu chuẩn", "Chỉ dẫn đặc biệt", "Cao (mức nhẹ)", "Cao (mức vừa)", "Thấp (mức nhẹ)", "Thấp (mức vừa)", "Lỗi dữ liệu mạng", "", "", "", "", "", "", "", "", "", "", "", "Tình trạng tồn tại"];
+const J_FUNC = { 0: "Động cơ", 1: "Bộ trợ lực", 2: "Turbo", 3: "Hộp số", 4: "Bộ trích công suất", 5: "Trục", 9: "Phanh", 11: "Lái", 17: "Hệ thống nhiên liệu", 23: "Cụm đồng hồ", 25: "Điều khiển hành trình", 60: "Tool chẩn đoán", 130: "Điều khiển động cơ" };
+const J_IND = ["Toàn cầu", "Xe đường bộ", "Nông nghiệp", "Xây dựng", "Hàng hải", "Công nghiệp/máy phát", "Dự phòng", "Dự phòng"];
+function jId(id) {
+  const pf = (id >> 16) & 255, ps = (id >> 8) & 255;
+  let pgn = (id >> 8) & 0x3FFFF; if (pf < 240) pgn &= 0x3FF00;
+  return { prio: (id >> 26) & 7, pgn, pf, da: pf < 240 ? ps : 255, sa: id & 255 };
+}
+const J = {
+  params: new Map(), ac: new Map(), dm1: new Map(), tp: new Map(), mp: new Map(),
+  onFrame(f) {
+    if (!f.ext || f.fd || f.dir === "E" || protoFor(f) !== "j") return;
+    const j = jId(f.id), d = f.data;
+    if (j.pgn === 60416) {                       // TP.CM
+      const key = f.ch + ":" + j.sa + ":" + j.da;
+      if (d[0] === 0x20 || d[0] === 0x10) this.tp.set(key, { pgn: d[5] | (d[6] << 8) | (d[7] << 16), size: u16(d, 1), pk: d[3], buf: [], bam: d[0] === 0x20 });
+      else if (d[0] === 0xFF) this.tp.delete(key);
+      return;
+    }
+    if (j.pgn === 60160) {                       // TP.DT
+      const key = f.ch + ":" + j.sa + ":" + j.da, s = this.tp.get(key); if (!s) return;
+      s.buf[d[0] - 1] = d.slice(1, 8);
+      if (s.buf.filter(Boolean).length === s.pk) { this.tp.delete(key); this.complete(f, j.sa, j.da, s.pgn, s.buf.flat().slice(0, s.size)); }
+      return;
+    }
+    if (j.pgn === 60928 && d.length === 8) { this.ac.set(f.ch + ":" + j.sa, { sa: j.sa, d }); }
+    this.complete(f, j.sa, j.da, j.pgn, d);
+  },
+  complete(f, sa, da, pgn, d) {
+    if (d.length > 8) { this.mp.set(f.ch + ":" + sa + ":" + pgn, { sa, pgn, d, t: f.t }); }
+    if (pgn === 65226) {
+      const list = []; for (let i = 2; i + 3 < d.length; i += 4) {
+        const spn = d[i] | (d[i + 1] << 8) | ((d[i + 2] >> 5) << 16), fmi = d[i + 2] & 31, oc = d[i + 3] & 127;
+        if (spn || fmi) list.push({ spn, fmi, oc });
+      }
+      this.dm1.set(f.ch + ":" + sa, { sa, lamp: d[0], list, t: f.t });
+    }
+    if (SPN[pgn]) {
+      const k = f.ch + ":" + sa + ":" + pgn, o = this.params.get(k);
+      this.params.set(k, { sa, pgn, d, t: f.t, per: o ? (f.t - o.t) * 1000 : 0 });
+    }
+  },
+  interp(f) {
+    if (!f.ext) return "";
+    const j = jId(f.id), nm = PGN_NAME[j.pgn] || "";
+    let s = `PGN ${j.pgn}${nm ? " " + nm : ""} SA=${H(j.sa, 2)}${j.da !== 255 ? " DA=" + H(j.da, 2) : ""} P${j.prio}`;
+    if (j.pgn === 60416) s += f.data[0] === 0x20 ? ` BAM PGN ${f.data[5] | (f.data[6] << 8) | (f.data[7] << 16)} ${u16(f.data, 1)}B` : ` ctrl=${H(f.data[0], 2)}`;
+    if (j.pgn === 60160) s += " seq " + f.data[0];
+    if (j.pgn === 59904) s += " → PGN " + (f.data[0] | (f.data[1] << 8) | (f.data[2] << 16));
+    const sp = SPN[j.pgn];
+    if (sp) s += " · " + sp.map(([, n, u, fn]) => { const v = fn(f.data); return v === NA ? null : n + "=" + +v.toFixed(2) + u; }).filter(Boolean).join(", ");
+    return s;
+  }
+};
+function nameDecode(d) {
+  let n = 0n; for (let i = 7; i >= 0; i--) n = (n << 8n) | BigInt(d[i]);
+  const g = (sh, bits) => Number((n >> BigInt(sh)) & ((1n << BigInt(bits)) - 1n));
+  return { id: g(0, 21), mfr: g(21, 11), ecu: g(32, 3), fi: g(35, 5), fn: g(40, 8), vs: g(49, 7), ig: g(60, 3), aac: g(63, 1) };
+}
+
+/* =========================================================================
+   DBC
+   ========================================================================= */
+const DBC = {
+  msgs: new Map(), vals: new Map(), plot: null, hist: [],
+  load(text) {
+    this.msgs.clear(); this.vals.clear(); this.plot = null; this.hist = [];
+    let cur = null; const vt = [];
+    for (const raw of text.split(/\r?\n/)) {
+      const l = raw.trim(); let m;
+      if ((m = l.match(/^BO_\s+(\d+)\s+(\w+)\s*:\s*(\d+)\s+(\w+)/))) {
+        const id = Number(m[1]); const ext = (id & 0x80000000) !== 0 || id > 0x7FF;
+        cur = { id: ext ? (id & 0x1FFFFFFF) : id, ext, name: m[2], dlc: +m[3], sigs: [] };
+        this.msgs.set((ext ? "x" : "s") + cur.id, cur);
+      } else if (cur && (m = l.match(/^SG_\s+(\w+)\s*(M|m\d+)?\s*:\s*(\d+)\|(\d+)@([01])([+-])\s*\(([^,]+),([^)]+)\)\s*\[([^|]*)\|([^\]]*)\]\s*"([^"]*)"/))) {
+        cur.sigs.push({ name: m[1], mux: m[2] || "", start: +m[3], len: +m[4], le: m[5] === "1", signed: m[6] === "-", k: +m[7], o: +m[8], unit: m[11], vt: null });
+      } else if ((m = l.match(/^VAL_\s+(\d+)\s+(\w+)\s+(.*);/))) vt.push(m);
+    }
+    for (const m of vt) {
+      const id = Number(m[1]), ext = (id & 0x80000000) !== 0 || id > 0x7FF;
+      const msg = this.msgs.get((ext ? "x" : "s") + (ext ? id & 0x1FFFFFFF : id)); if (!msg) continue;
+      const s = msg.sigs.find(x => x.name === m[2]); if (!s) continue;
+      s.vt = {}; for (const p of m[3].matchAll(/(-?\d+)\s+"([^"]*)"/g)) s.vt[p[1]] = p[2];
+    }
+    let n = 0; this.msgs.forEach(m => n += m.sigs.length);
+    $("#dbcInfo").textContent = `${this.msgs.size} message, ${n} tín hiệu`;
+  },
+  raw(d, s) {
+    let v = 0;
+    if (s.le) { for (let i = s.len - 1; i >= 0; i--) { const b = s.start + i; v = v * 2 + ((d[b >> 3] >> (b & 7)) & 1); } }
+    else { let b = s.start; for (let i = 0; i < s.len; i++) { v = v * 2 + ((d[b >> 3] >> (b & 7)) & 1); b = (b & 7) === 0 ? b + 15 : b - 1; } }
+    if (s.signed && v >= 2 ** (s.len - 1)) v -= 2 ** s.len;
+    return v;
+  },
+  match(f) {
+    const ch = $("#dbcCh").value; if (ch !== "" && +ch !== f.ch) return null;
+    return this.msgs.get((f.ext ? "x" : "s") + f.id) || null;
+  },
+  decode(f) {
+    const m = this.match(f); if (!m || f.rtr) return null;
+    const muxS = m.sigs.find(s => s.mux === "M"), mv = muxS ? this.raw(f.data, muxS) : null;
+    const out = [];
+    for (const s of m.sigs) {
+      if (s.mux.startsWith("m") && +s.mux.slice(1) !== mv) continue;
+      if (Math.ceil((s.le ? s.start + s.len : s.start + 1) / 8) > f.data.length && s.le) continue;
+      const r = this.raw(f.data, s), v = r * s.k + s.o;
+      out.push({ s, r, v, txt: s.vt && s.vt[r] !== undefined ? s.vt[r] : +v.toFixed(4) });
+    }
+    return { m, out };
+  },
+  onFrame(f) {
+    if (f.dir === "E" || !this.msgs.size) return;
+    const r = this.decode(f); if (!r) return;
+    for (const x of r.out) {
+      const k = r.m.name + "." + x.s.name;
+      this.vals.set(k, { m: r.m, ...x, t: f.t });
+      if (this.plot === k) { this.hist.push([f.t, x.v]); if (this.hist.length > 5000) this.hist.shift(); }
+    }
+  },
+  describe(f) {
+    if (f.dir === "E" || !this.msgs.size) return "";
+    const r = this.decode(f); if (!r) return "";
+    return r.m.name + ": " + r.out.map(x => `${x.s.name}=${x.txt}${x.s.unit && !x.s.vt ? x.s.unit : ""}`).join(", ");
+  }
+};
+const DEMO_DBC = `VERSION ""
+BO_ 288 MotorStatus: 8 DRIVE
+ SG_ Speed : 0|16@1+ (0.1,0) [0|6553.5] "rpm" PLC
+ SG_ Current : 16|16@1- (0.01,0) [-327.68|327.67] "A" PLC
+ SG_ Temp : 32|8@1+ (1,-40) [-40|215] "degC" PLC
+ SG_ State : 40|4@1+ (1,0) [0|15] "" PLC
+ SG_ Alive : 48|8@1+ (1,0) [0|255] "" PLC
+BO_ 289 BatteryInfo: 6 BMS
+ SG_ PackVoltage : 7|16@0+ (0.01,0) [0|655.35] "V" PLC
+ SG_ PackCurrent : 23|16@0- (0.1,0) [-3276.8|3276.7] "A" PLC
+ SG_ SOC : 39|8@0+ (0.5,0) [0|100] "%" PLC
+BO_ 512 LidarScan: 64 SENSOR
+ SG_ Dist0 : 0|16@1+ (1,0) [0|65535] "mm" PLC
+ SG_ Dist7 : 112|16@1+ (1,0) [0|65535] "mm" PLC
+ SG_ Dist15 : 240|16@1+ (1,0) [0|65535] "mm" PLC
+ SG_ SensorTemp : 256|16@1- (0.1,0) [-50|150] "degC" PLC
+ SG_ ScanCnt : 272|8@1+ (1,0) [0|255] "" PLC
+BO_ 768 PhaseCurrents: 48 SERVO
+ SG_ Iu0 : 0|16@1- (0.01,0) [-327|327] "A" PLC
+ SG_ Iv0 : 16|16@1- (0.01,0) [-327|327] "A" PLC
+ SG_ Iw0 : 32|16@1- (0.01,0) [-327|327] "A" PLC
+VAL_ 288 State 0 "Idle" 1 "Ready" 2 "Running" 3 "Fault" ;`;
+
+/* =========================================================================
+   Gửi khung
+   ========================================================================= */
+function sendFrame(ch, id, ext, rtr, data, fd = false, brs = false) {
+  if (!App.link) return false;
+  const C = App.ch[ch];
+  if (C && C.mode === "L") { con(`Kênh ${ch} đang Listen-only – không gửi được. Chuyển sang Normal ở tab Thiết bị.`, "er"); return false; }
+  if (fd && (!C.fdCap || !C.dbr)) { con(`Kênh ${ch} không ở chế độ CAN FD – mở CH2/CH3 với bitrate pha dữ liệu.`, "er"); return false; }
+  if (fd) { const L = DLC2LEN[len2dlc(data.length)]; data = data.concat(Array(L).fill(0)).slice(0, L); rtr = false; }
+  else data = data.slice(0, 8);
+  const dlc = fd ? len2dlc(data.length) : data.length, hex = data.map(b => H(b, 2)).join("");
+  if (App.ext) App.link.write(`XS ${ch} ${H(id, ext ? 8 : 3)} ${ext ? "X" : "S"} ${rtr ? "R" : "D"} ${dlc} ${rtr ? "" : hex}${fd ? (brs ? " FB" : " F") : ""}\r`.replace("  F", " F"));
+  else {
+    if (ch !== 0) return false;
+    const c0 = fd ? (brs ? (ext ? "B" : "b") : (ext ? "D" : "d")) : (ext ? (rtr ? "R" : "T") : (rtr ? "r" : "t"));
+    App.link.write(c0 + H(id, ext ? 8 : 3) + H(dlc, 1) + (rtr ? "" : hex) + "\r");
+  }
+  return true;
+}
+
+/* =========================================================================
+   THIẾT BỊ MÔ PHỎNG — cài đặt đúng giao thức X của firmware
+   CH0: mạng CANopen 500 kbit/s (node 5 DS401 I/O, node 10 DS402 drive) + khung DBC
+   CH1: mạng J1939 250 kbit/s (ECU động cơ SA 00, hộp số SA 03)
+   ========================================================================= */
+class SimDevice {
+  constructor(out) {
+    this.out = out; this.enc = new TextEncoder(); this.ext = false; this.bin = false; this.t0 = performance.now();
+    this.busBr = [500000, 250000, 500000, 1000000]; this.busDbr = [0, 0, 2000000, 5000000];
+    this.ch = [0, 1, 2, 3].map(i => ({ open: false, fdCap: i > 1, br: [500000, 250000, 500000, 500000][i], dbr: i > 1 ? 2000000 : 0, mode: "L", term: 0, rx: 0, tx: 0, err: 0, ns: 0, load: 0, state: "STOP", tec: 0, rec: 0, flt: null }));
+    this.per = []; this.sched = []; this.timers = [];
+    this.nodes = { 5: this.mkNode(5), 10: this.mkNode(10) };
+    this.drv = { cw: 0, sw: 0x0250, pos: 0, vel: 0, tgt: 0 };
+    this.dio = { in: 0, out: 0 };
+    this.timers.push(setInterval(() => this.tick(), 5), setInterval(() => this.status(), 500));
+    this.last = {}; this.alive = 0;
+  }
+  stop() { this.timers.forEach(clearInterval); }
+  emit(s) { this.out(this.enc.encode(s + "\n")); }
+  frameOut(c, dir, id, ext, rtr, data, dlc, fd, brs) {
+    const ts = this.us();
+    if (this.ext && this.bin) {
+      const L = 11 + data.length, pk = new Uint8Array(4 + L);
+      pk[0] = 0xA5; pk[1] = 1; pk[2] = L; pk[3] = c; pk[4] = (ext ? 1 : 0) | (rtr ? 2 : 0) | (fd ? 4 : 0) | (brs ? 8 : 0) | (dir === "T" ? 0x20 : 0);
+      for (let i = 0; i < 4; i++) { pk[5 + i] = (ts >>> (8 * i)) & 255; pk[9 + i] = (id >>> (8 * i)) & 255; }
+      pk[13] = dlc; pk.set(data, 14);
+      let s = 0; for (let i = 1; i < 3 + L; i++) s = (s + pk[i]) & 255; pk[3 + L] = s;
+      this.out(pk); return;
+    }
+    if (!this.ext) return;
+    this.emit(`M ${c} ${H(ts, 8)} ${dir} ${H(id, ext ? 8 : 3)} ${ext ? "X" : "S"}${rtr ? "R" : "D"}${fd ? "F" : ""}${brs ? "B" : ""} ${dlc} ${data.length ? data.map(b => H(b, 2)).join("") : "-"}`);
+  }
+  us() { return Math.floor((performance.now() - this.t0) * 1000) >>> 0; }
+  now() { return performance.now() - this.t0; }
+  mkNode(n) {
+    const str = s => ({ t: "str", v: s, ro: 1 });
+    const od = {
+      "1000:00": { t: "u32", v: n === 5 ? 0x000F0191 : 0x00020192, ro: 1 }, "1001:00": { t: "u8", v: 0, ro: 1 },
+      "1008:00": str(n === 5 ? "SIM-DIO-16 I/O module" : "SIM-DRIVE 750W servo"), "1009:00": str("Rev A"), "100A:00": str("FW 1.2.3"),
+      "1017:00": { t: "u16", v: 1000 }, "1018:00": { t: "u8", v: 4, ro: 1 }, "1018:01": { t: "u32", v: 0x000000C6, ro: 1 },
+      "1018:02": { t: "u32", v: n === 5 ? 0x5101 : 0x5402, ro: 1 }, "1018:03": { t: "u32", v: 0x00010003, ro: 1 }, "1018:04": { t: "u32", v: 20261210 + n, ro: 1 }
+    };
+    if (n === 5) Object.assign(od, { "6000:00": { t: "u8", v: 1, ro: 1 }, "6000:01": { t: "u8", v: 0, ro: 1, get: () => this.dio.in }, "6200:00": { t: "u8", v: 1, ro: 1 }, "6200:01": { t: "u8", v: 0, set: v => this.dio.out = v, get: () => this.dio.out } });
+    else Object.assign(od, {
+      "6040:00": { t: "u16", v: 0, set: v => this.cw(v), get: () => this.drv.cw }, "6041:00": { t: "u16", ro: 1, get: () => this.drv.sw },
+      "6064:00": { t: "i32", ro: 1, get: () => this.drv.pos | 0 }, "606C:00": { t: "i32", ro: 1, get: () => this.drv.vel | 0 },
+      "60FF:00": { t: "i32", v: 0, set: v => this.drv.tgt = v | 0, get: () => this.drv.tgt }, "6060:00": { t: "i8", v: 3 }
+    });
+    return { n, state: 0x7F, od, hbNext: 0, seg: null };
+  }
+  cw(v) { const d = this.drv; d.cw = v; if ((v & 0x8F) === 0x06) d.sw = 0x0221; else if ((v & 0x8F) === 0x07) d.sw = 0x0233; else if ((v & 0x8F) === 0x0F) d.sw = 0x0237; else if (v & 0x80) d.sw = 0x0250; }
+  // ----- lệnh từ PC -----
+  ok(c) { this.emit(this.ext ? "K " + c : "\r"); }
+  no(c, w) { this.emit(this.ext ? `N ${c} ${w}` : "\x07"); }
+  info() { this.emit(`I {"dev":"CAN-C6","fw":"2.0.0-sim","hw":"SIM","sn":"SIM000C6C6C6","ch":4,"fd":[2,3],"mcp":[20,20],"wifi":"AP","ip":"192.168.4.1","tcp":3333,"vin":24.1,"uptime":${Math.floor(this.now() / 1000)},"bin":1}`); }
+  cmd(l) {
+    const a = l.trim().split(/\s+/), op = a[0];
+    if (op === "X1") { this.ext = true; this.ok(op); this.info(); return; }
+    if (op === "X0") { this.ok(op); this.ext = false; return; }
+    if (op === "XI") return this.info();
+    if (op === "XM") { this.bin = a[1] === "1"; return this.ok(op); }
+    if (op === "XS" && a.length === 1) return this.status(true);
+    const c = +a[1], C = this.ch[c];
+    switch (op) {
+      case "XO": { if (!C) return this.no(op, "ARG"); const d = +(a[4] || 0); if (d && !C.fdCap) return this.no(op, "NOFD");
+        Object.assign(C, { open: true, br: +a[2], dbr: d, mode: a[3] || "N", rx: 0, tx: 0, err: 0, tec: 0, rec: 0 }); this.onOpen(c); return this.ok(op); }
+      case "XC": if (!C) return this.no(op, "ARG"); C.open = false; return this.ok(op);
+      case "XA": if (!C) return this.no(op, "ARG"); setTimeout(() => { C.br = this.busBr[c]; C.dbr = this.busDbr[c]; this.emit(`A ${c} ${this.busBr[c]} ${this.busDbr[c]}`); }, 900); return;
+      case "XT": if (!C) return this.no(op, "ARG"); C.term = +a[2]; return this.ok(op);
+      case "XZ": case "XR": case "XV": case "XH": return this.ok(op);
+      case "XF": if (!C) return this.no(op, "ARG"); C.flt = a[2] === "off" ? null : { id: parseInt(a[2], 16), mk: parseInt(a[3], 16), x: a[4] === "X" }; return this.ok(op);
+      case "XW": case "XB": this.ok(op); return;
+      case "XS": {
+        if (!C || !C.open) return this.no(op, "TX"); if (C.mode === "L") return this.no(op, "TX");
+        const fl = a.find((x, i) => i >= 6 && (x === "F" || x === "FB")) || "", fd = fl[0] === "F", brs = fl === "FB";
+        if (fd && (!C.fdCap || !C.dbr)) return this.no(op, "TX");
+        const hx = a[6] && a[6] !== fl ? a[6] : "";
+        const data = a[4] === "R" ? [] : parseHexData(hx).slice(0, fd ? DLC2LEN[+a[5]] : +a[5]);
+        this.pcTx(c, parseInt(a[2], 16), a[3] === "X", a[4] === "R", data, +a[5], fd, brs); return this.ok(op);
+      }
+      case "XP": {
+        const s = +a[1], p = +a[2]; this.per = this.per.filter(x => x.s !== s);
+        const fl = a[8] || (a[7] === "F" || a[7] === "FB" ? a[7] : ""), fd = fl[0] === "F";
+        if (p > 0) this.per.push({ s, p, ch: +a[3], id: parseInt(a[4], 16), ext: a[5] === "X", fd, brs: fl === "FB", dlc: +a[6], data: parseHexData(a[7] && a[7] !== fl ? a[7] : "").slice(0, fd ? DLC2LEN[+a[6]] : +a[6]), next: this.now() });
+        return this.ok(op);
+      }
+    }
+    if (op === "V") return this.emit("V1020"); if (op === "O" || op === "C" || op[0] === "S" || op === "L") return this.ok(op);
+    this.no(op, "UNK");
+  }
+  pcTx(c, id, ext, rtr, data, dlc, fd = false, brs = false) {
+    const C = this.ch[c]; if (!C.open || C.br !== this.busBr[c]) return;
+    C.tx++; C.ns += this.ns(c, ext, data.length, fd, brs);
+    this.frameOut(c, "T", id, ext, rtr, rtr ? [] : data, fd ? len2dlc(data.length) : (rtr ? dlc : data.length), fd, brs);
+    if (fd) return;
+    if (C.mode === "S") return;
+    if (c === 0 && !ext) this.coRx(id, data);
+    if (c === 1 && ext) this.jRx(id, data);
+  }
+  ns(c, ext, n, fd, brs) {
+    const nb = this.ch[c].br;
+    if (!fd) return (ext ? 67 + 8 * n + ((54 + 8 * n) / 5 | 0) : 47 + 8 * n + ((34 + 8 * n) / 5 | 0)) * 1e9 / nb;
+    const nom = (ext ? 49 : 30) + 13, dat = (28 + 8 * n) * 1.2, db = brs && this.ch[c].dbr ? this.ch[c].dbr : nb;
+    return nom * 1e9 / nb + dat * 1e9 / db;
+  }
+  // frame xuất hiện trên bus mô phỏng
+  bus(c, id, ext, data, delay = 0, fd = false, brs = false) {
+    if (delay) { this.sched.push({ at: this.now() + delay, c, id, ext, data, fd, brs }); return; }
+    const C = this.ch[c]; if (!C.open) return;
+    const bad = C.br !== this.busBr[c] || (fd && (!C.fdCap || (!C.dbr && C.mode !== "L") || (brs && C.dbr !== this.busDbr[c])));
+    if (bad) {               // sai tốc độ / không bật FD -> lỗi
+      C.err++; C.rec = Math.min(255, C.rec + 8);
+      if (Math.random() < 0.15) this.emit(`E ${c} ${H(this.us(), 8)} BUSERR`);
+      return;
+    }
+    if (C.flt) { const m = C.flt.mk; if (C.flt.x !== ext || ((id ^ C.flt.id) & m)) return; }
+    C.rx++; C.ns += this.ns(c, ext, data.length, fd, brs); C.rec = Math.max(0, C.rec - 1);
+    this.frameOut(c, "R", id, ext, false, data, fd ? len2dlc(data.length) : data.length, fd, brs);
+  }
+  status(force) {
+    const dt = 0.5;
+    this.ch.forEach((C, i) => {
+      C.load = Math.min(1000, Math.round(C.ns / (dt * 1e9) * 1000)); C.ns = 0;
+      C.state = !C.open ? "STOP" : C.rec >= 128 ? "EPASS" : C.rec >= 96 ? "EWARN" : "RUN";
+      if (this.ext || force) this.emit(`S ${i} ${C.state} ${C.tec} ${C.rec} ${C.load} ${C.rx} ${C.tx} ${C.err} 0 ${C.br} ${C.mode} ${C.term} ${C.dbr} ${C.fdCap ? "F" : "C"}`);
+    });
+  }
+  onOpen(c) {
+    const t = this.now();
+    if (c === 0) { Object.values(this.nodes).forEach(n => { n.state = 0; this.bus(0, 0x700 + n.n, false, [0], 20 + n.n); n.state = 0x7F; n.hbNext = t + 200; });
+      this.bus(0, 0x000, false, [0x01, 0x00], 1500); }
+    if (c === 1) { this.bus(1, 0x18EEFF00, true, this.name(0x1A2B3, 0x0F2, 0, 1), 10); this.bus(1, 0x18EEFF03, true, this.name(0x1A2C4, 0x0F2, 3, 1), 30); }
+  }
+  name(id, mfr, fn, ig) {
+    const n = BigInt(id) | (BigInt(mfr) << 21n) | (BigInt(fn) << 40n) | (BigInt(ig) << 60n) | (1n << 63n);
+    return [...Array(8)].map((_, i) => Number((n >> BigInt(8 * i)) & 255n));
+  }
+  every(key, ms) { const t = this.now(); if (!this.last[key] || t - this.last[key] >= ms) { this.last[key] = t; return true; } return false; }
+  // ----- máy chủ CANopen -----
+  coRx(id, d) {
+    if (id === 0) {
+      const nodes = d[1] ? [this.nodes[d[1]]].filter(Boolean) : Object.values(this.nodes);
+      for (const n of nodes) {
+        if (d[0] === 1) n.state = 5; else if (d[0] === 2) n.state = 4; else if (d[0] === 0x80) n.state = 0x7F;
+        else if (d[0] === 0x81 || d[0] === 0x82) { n.state = 0x7F; this.bus(0, 0x700 + n.n, false, [0], 30); }
+      }
+      return;
+    }
+    if ((id & 0x780) === 0x600) {
+      const n = this.nodes[id & 0x7F]; if (!n || n.state === 4) return;
+      setTimeout(() => this.sdoServe(n, d), 2 + Math.random() * 3);
+    }
+  }
+  sdoServe(n, d) {
+    const rep = r => this.bus(0, 0x580 + n.n, false, r);
+    const abort = (code) => rep([0x80, d[1], d[2], d[3], code & 255, (code >> 8) & 255, (code >> 16) & 255, code >>> 24]);
+    const cs = d[0], ccs = cs >> 5, key = H(u16(d, 1), 4) + ":" + H(d[3], 2), o = n.od[key];
+    const bytesOf = o => { const v = o.get ? o.get() : o.v; if (o.t === "str") return [...new TextEncoder().encode(v)];
+      const len = { u8: 1, i8: 1, u16: 2, i16: 2, u32: 4, i32: 4 }[o.t]; return [...Array(len)].map((_, i) => (v >>> (8 * i)) & 255); };
+    if (ccs === 2) {
+      if (!o) return abort(0x06020000);
+      const b = bytesOf(o);
+      if (b.length <= 4) { const r = [0x43 | ((4 - b.length) << 2), d[1], d[2], d[3], 0, 0, 0, 0]; b.forEach((x, i) => r[4 + i] = x); return rep(r); }
+      n.seg = { b, pos: 0, tog: 0 }; return rep([0x41, d[1], d[2], d[3], b.length & 255, b.length >> 8, 0, 0]);
+    }
+    if (ccs === 3) {
+      const s = n.seg; if (!s) return abort(0x05040001);
+      if (((cs >> 4) & 1) !== s.tog) return abort(0x05030000);
+      const chunk = s.b.slice(s.pos, s.pos + 7); s.pos += 7; const last = s.pos >= s.b.length;
+      const r = [(s.tog << 4) | ((7 - chunk.length) << 1) | (last ? 1 : 0), 0, 0, 0, 0, 0, 0, 0]; chunk.forEach((x, i) => r[1 + i] = x);
+      s.tog ^= 1; if (last) n.seg = null; return rep(r);
+    }
+    if (ccs === 1) {
+      if (!o) return abort(0x06020000); if (o.ro) return abort(0x06010002);
+      if (!(cs & 2)) return abort(0x06010000);
+      const len = (cs & 1) ? 4 - ((cs >> 2) & 3) : 4; let v = 0; for (let i = len - 1; i >= 0; i--) v = v * 256 + d[4 + i];
+      if (o.t === "i32") v |= 0;
+      if (o.set) o.set(v); else o.v = v;
+      return rep([0x60, d[1], d[2], d[3], 0, 0, 0, 0]);
+    }
+    abort(0x05040001);
+  }
+  // ----- J1939 -----
+  jRx(id, d) {
+    const j = jId(id);
+    if (j.pgn === 59904 && (j.da === 0 || j.da === 255)) {
+      const p = d[0] | (d[1] << 8) | (d[2] << 16), da = j.sa;
+      if (p === 65260) this.bam(1, 0, [...new TextEncoder().encode("SIMVIN1C6CAN00001*")], 65260, 40);
+      else if (p === 65259) this.bam(1, 0, [...new TextEncoder().encode("SIM*CANC6-ENG*SN0001*ESP*")], 65259, 40);
+      else if (p === 60928) this.bus(1, 0x18EEFF00, true, this.name(0x1A2B3, 0x0F2, 0, 1), 10);
+      else if (p === 65253) this.bus(1, 0x18FEE500, true, this.hours(), 10);
+      else this.bus(1, 0x18E80000 | (da << 8), true, [1, 0xFF, 0xFF, 0xFF, da, d[0], d[1], d[2]], 10);  // NACK
+    }
+  }
+  bam(c, sa, bytes, pgn, start) {
+    const pk = Math.ceil(bytes.length / 7);
+    this.bus(c, 0x1CECFF00 | sa, true, [0x20, bytes.length & 255, bytes.length >> 8, pk, 0xFF, pgn & 255, (pgn >> 8) & 255, pgn >> 16], start);
+    for (let i = 0; i < pk; i++) { const s = bytes.slice(i * 7, i * 7 + 7); while (s.length < 7) s.push(0xFF); this.bus(c, 0x1CEBFF00 | sa, true, [i + 1, ...s], start + 50 * (i + 1)); }
+  }
+  hours() { const v = Math.round((12345.6 + this.now() / 3.6e6) / 0.05); return [v & 255, (v >> 8) & 255, (v >> 16) & 255, v >>> 24, 0xFF, 0xFF, 0xFF, 0xFF]; }
+  // ----- nhịp mô phỏng -----
+  tick() {
+    const t = this.now(), s = t / 1000;
+    for (let i = this.sched.length - 1; i >= 0; i--) { const e = this.sched[i]; if (t >= e.at) { this.sched.splice(i, 1); this.bus(e.c, e.id, e.ext, e.data, 0, e.fd, e.brs); if (e.c === 0 && !e.ext && e.id === 0) this.coRx(0, e.data); } }
+    for (const p of this.per) if (t >= p.next) { p.next += p.p; if (t - p.next > p.p) p.next = t + p.p; this.pcTx(p.ch, p.id, p.ext, false, p.data, p.data.length, p.fd, p.brs); }
+    // --- CH0 CANopen ---
+    if (this.ch[0].open) {
+      if (this.every("sync", 100)) {
+        this.bus(0, 0x080, false, []);
+        const n5 = this.nodes[5], n10 = this.nodes[10];
+        if (n5.state === 5) this.bus(0, 0x185, false, [this.dio.in, this.dio.out], 1);
+        if (n10.state === 5) { const v = this.drv.vel | 0; this.bus(0, 0x18A, false, [this.drv.sw & 255, this.drv.sw >> 8, v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255], 2); }
+      }
+      if (this.every("din", 1000)) this.dio.in = (this.dio.in + 1) & 255;
+      const dr = this.drv; const want = (dr.sw & 0x6F) === 0x27 ? dr.tgt : 0; dr.vel += (want - dr.vel) * 0.02; dr.pos += dr.vel * 0.005;
+      if (this.nodes[10].state === 5 && this.every("tpdo2", 50)) { const p = dr.pos | 0, cur = Math.round(Math.abs(dr.vel) / 50); this.bus(0, 0x28A, false, [p & 255, (p >> 8) & 255, (p >> 16) & 255, (p >>> 24) & 255, cur & 255, (cur >> 8) & 255]); }
+      for (const n of Object.values(this.nodes)) { const hb = n.od["1017:00"].v; if (hb && t >= n.hbNext) { n.hbNext = t + hb; this.bus(0, 0x700 + n.n, false, [n.state]); } }
+      if (this.every("emcy", 25000) && t > 3000) { this.bus(0, 0x08A, false, [0x10, 0x42, 0x08, 0x5A, 0, 0, 0, 0]); this.bus(0, 0x08A, false, [0, 0, 0, 0, 0, 0, 0, 0], 3000); }
+      if (this.every("dbc1", 20)) {
+        const sp = Math.round((1500 + 800 * Math.sin(s / 3)) * 10), cur = Math.round(12.5 * Math.sin(s / 2) * 100) & 0xFFFF, tp = 65 + 40 + Math.round(3 * Math.sin(s / 20));
+        this.alive = (this.alive + 1) & 255;
+        this.bus(0, 0x120, false, [sp & 255, sp >> 8, cur & 255, cur >> 8, tp, 2, this.alive, 0]);
+      }
+      if (this.every("dbc2", 100)) {
+        const pv = Math.round((52.4 + Math.sin(s / 7)) * 100), pc = Math.round(-35.6 * 10 + 50 * Math.sin(s)) & 0xFFFF, soc = Math.round((78 - s / 600) * 2);
+        this.bus(0, 0x121, false, [pv >> 8, pv & 255, pc >> 8, pc & 255, soc & 255, 0]);
+      }
+    }
+    // --- CH1 J1939 ---
+    if (this.ch[1].open) {
+      if (this.every("eec1", 20)) { const r = Math.round((1200 + 500 * Math.sin(s / 5)) / 0.125); this.bus(1, 0x0CF00400, true, [0xF1, 125 + 30, 125 + 40, r & 255, r >> 8, 0x00, 0xFF, 0xFF]); }
+      if (this.every("ccvs", 100)) { const v = Math.round((60 + 20 * Math.sin(s / 9)) * 256); this.bus(1, 0x18FEF100, true, [0xFF, v & 255, v >> 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]); }
+      if (this.every("lfe", 100)) { const f = Math.round((18 + 4 * Math.sin(s / 5)) / 0.05); this.bus(1, 0x18FEF200, true, [f & 255, f >> 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]); }
+      if (this.every("efl", 500)) this.bus(1, 0x18FEEF00, true, [100, 0xFF, 200, 87 + Math.round(3 * Math.sin(s)), 0xFF, 0xFF, 0xFF, 0xFF]);
+      if (this.every("ic1", 500)) this.bus(1, 0x18FEF600, true, [0xFF, 75 + Math.round(10 * Math.sin(s / 5)), 75, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]);
+      if (this.every("et1", 1000)) { const o = Math.round((95 + 273) / 0.03125); this.bus(1, 0x18FEEE00, true, [125 + Math.round(2 * Math.sin(s / 30)), 80, o & 255, o >> 8, 0xFF, 0xFF, 0xFF, 0xFF]); }
+      if (this.every("vep", 1000)) { const v = Math.round((27.6 + 0.2 * Math.sin(s)) / 0.05); this.bus(1, 0x18FEF700, true, [0xFF, 0xFF, 0xFF, 0xFF, v & 255, v >> 8, 0xFF, 0xFF]); }
+      if (this.every("hours", 1000)) this.bus(1, 0x18FEE500, true, this.hours());
+      if (this.every("dm1", 1000)) this.bam(1, 0, [0x04, 0xFF, 0x6E, 0x00, 0x00, 0x03, 0x64, 0x00, 0x01, 0x01], 65226, 5);
+    }
+    // --- CH2: mạng CAN FD 500k / 2M — cảm biến khoảng cách quét 16 điểm + trạng thái ---
+    if (this.ch[2].open) {
+      if (this.every("lidar", 10)) {
+        const d = new Array(64).fill(0); this.scan = ((this.scan || 0) + 1) & 255;
+        for (let i = 0; i < 16; i++) { const mm = Math.round(1500 + 600 * Math.sin(s * 2 + i / 3)); d[2 * i] = mm & 255; d[2 * i + 1] = mm >> 8; }
+        const tC = Math.round((36.5 + Math.sin(s / 10)) * 10); d[32] = tC & 255; d[33] = tC >> 8; d[34] = this.scan; d[35] = 0x01;
+        for (let i = 36; i < 64; i++) d[i] = (i * 7 + this.scan) & 255;
+        this.bus(2, 0x200, false, d, 0, true, true);
+      }
+      if (this.every("fdstat", 50)) this.bus(2, 0x201, false, [0x01, 0x00, 0x7F, (this.scan || 0) & 255, 0x55, 0xAA, 0x00, 0x10, 0x20, 0x30, 0x40, 0x50], 0, true, false);
+      if (this.every("fdclassic", 100)) this.bus(2, 0x080, false, [0x00]);
+      if (this.every("fddiag", 1000)) this.bus(2, 0x18DAF110, true, Array.from({ length: 32 }, (_, i) => (i * 11) & 255), 0, true, true);
+    }
+    // --- CH3: CAN FD 1M / 5M — biến tần servo gửi dao động dòng 3 pha (48 byte) ---
+    if (this.ch[3].open) {
+      if (this.every("osc", 5)) {
+        const d = []; for (let i = 0; i < 8; i++) for (let ph = 0; ph < 3; ph++) { const v = Math.round(2000 * Math.sin(s * 314 + i * 0.4 + ph * 2.094)) & 0xFFFF; d.push(v & 255, v >> 8); }
+        this.bus(3, 0x300, false, d, 0, true, true);
+      }
+      if (this.every("drvst", 20)) { const sp = Math.round(1450 + 30 * Math.sin(s)); this.bus(3, 0x310, false, [sp & 255, sp >> 8, 0x37, 0x02, 0, 0, 0, 0]); }
+    }
+  }
+}
+
+/* =========================================================================
+   GIAO DIỆN
+   ========================================================================= */
+$$("#tabs button").forEach(b => b.onclick = () => {
+  $$("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  $$("main section").forEach(s => s.classList.toggle("on", s.id === "t-" + b.dataset.t));
+});
+$("#btnSer").onclick = () => { if (xportMode() === "none") { showBanner(); return; } connect(false); };
+$("#btnSim").onclick = () => connect(true);
+$("#btnDis").onclick = () => disconnect();
+if (xportMode() === "none") showBanner();
+/* ---------- Điện thoại: kiểm tra môi trường, cài PWA, service worker ---------- */
+function showBanner(msg) {
+  const b = $("#noSerial");
+  b.innerHTML = msg ? msg : (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    ? "iPhone/iPad không hỗ trợ kết nối USB trên trình duyệt (Safari/WebKit). Chỉ dùng được <b>chế độ mô phỏng</b>."
+    : (!isSecureContext ? "Trang đang mở không qua HTTPS/localhost nên trình duyệt chặn USB. Xem tab <b>📱 Điện thoại</b> → mục Cài đặt."
+    : "Trình duyệt không có Web Serial/WebUSB. Dùng Chrome/Edge (máy tính) hoặc Chrome (Android). Chế độ mô phỏng vẫn hoạt động."));
+  b.style.display = "block";
+}
+function envCheck() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const andr = /Android/.test(navigator.userAgent);
+  const cv = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1];
+  const yes = (ok, t) => `<span class="${ok ? "envok" : "envno"}">${ok ? "✔" : "✘"} ${t}</span>`;
+  const rows = [
+    ["Hệ điều hành", ios ? "iOS/iPadOS" : andr ? "Android" : (navigator.userAgentData?.platform || navigator.platform || "?")],
+    ["Trình duyệt", cv ? "Chromium " + cv : navigator.userAgent.split(" ").pop()],
+    ["Ngữ cảnh an toàn", yes(isSecureContext, isSecureContext ? location.protocol.replace(":", "") : "không – mở qua HTTPS/localhost")],
+    ["Web Serial", yes("serial" in navigator, "serial" in navigator ? "có" : "không")],
+    ["WebUSB", yes("usb" in navigator, "usb" in navigator ? "có" : "không")],
+    ["Cổng sẽ dùng", { serial: "Web Serial", usb: "WebUSB (CDC)", none: '<span class="envno">không kết nối USB được – chỉ mô phỏng</span>' }[xportMode()]],
+    ["Giữ màn hình sáng", yes("wakeLock" in navigator, "wakeLock" in navigator ? "có" : "không")],
+    ["Chia sẻ file log", yes(!!navigator.canShare, navigator.canShare ? "có" : "không – lưu vào Download")],
+    ["Chạy như ứng dụng", matchMedia("(display-mode: standalone)").matches ? '<span class="envok">✔ đã cài</span>' : "đang chạy trong trình duyệt"],
+  ];
+  $("#envBox").innerHTML = rows.map(r => `<span class="mu">${r[0]}</span><span>${r[1]}</span>`).join("");
+}
+envCheck();
+$("#btnEnvTest").onclick = envCheck;
+$("#xport").onchange = () => { envCheck(); $("#noSerial").style.display = xportMode() === "none" ? "block" : "none"; };
+$("#btnHelpM").onclick = () => $('#tabs button[data-t="mob"]').click();
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#btnInstall").style.display = ""; });
+$("#btnInstall").onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("#btnInstall").style.display = "none"; };
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => { });
+
+/* ---------- Thiết bị ---------- */
+function renderInfo() {
+  const i = App.info; if (!i) return;
+  if (i.kind === "V6") {
+    $("#devInfo").innerHTML = [["Thiết bị", i.dev], ["Phần mềm thiết bị", i.fw], ["ID duy nhất", i.sn], ["Số kênh CAN", "1 (CAN 2.0A/B)"], ["LIN", "1 kênh, 2400–57600 bit/s"], ["Cách ly", "không"], ["Kết nối", "USB CDC (cổng COM ảo)"]]
+      .map(([k, v]) => `<span class="mu">${k}</span><span>${esc(v)}</span>`).join(""); return;
+  }
+  $("#devInfo").innerHTML = [["Thiết bị", i.dev], ["Firmware", i.fw], ["Phần cứng", "Rev " + i.hw], ["Số serial", i.sn], ["Số kênh", i.ch], ["WiFi", i.wifi + " · " + i.ip + ":" + i.tcp], ["Điện áp vào", i.vin + " V"], ["Thời gian chạy", i.uptime + " s"]]
+    .map(([k, v]) => `<span class="mu">${k}</span><span>${esc(v)}</span>`).join("");
+}
+function applyDevice() {
+  const n = (App.info && App.info.ch) || 4, v6 = App.devType === "v6";
+  for (let c = 0; c < 4; c++) {
+    const show = c < n ? "" : "none";
+    $("#chCard" + c).style.display = show; $("#st" + c).style.display = show; $("#dCh" + c).parentElement.style.display = show;
+  }
+  $("#tabLin").style.display = App.info && App.info.lin ? "" : "none";
+  $("#wSsid").closest(".card").style.display = v6 ? "none" : "";
+  [["#txCh"], ["#coCh"], ["#jCh"]].forEach(([sel]) => [...$(sel).options].forEach(o => o.disabled = +o.value >= n));
+  if (v6) { $("#txCh").value = "0"; $("#coCh").value = "0"; $("#jCh").value = "0"; $("#pr0").value = "auto"; }
+  renderChCards();
+}
+const V6_RATES = [20000, 40000, 50000, 80000, 100000, 125000, 200000, 250000, 400000, 500000, 666000, 800000, 1000000];
+function renderV6Card() {
+  const C = App.ch[0];
+  $("#chCard0").innerHTML = `<h3>Kênh 0 · USB-CAN V6.0</h3>
+    <div class="row">Bitrate <select id="br0">${V6_RATES.map(b => `<option value="${b}" ${b === (C.br || 500000) ? "selected" : ""}>${brTxt(b)}bit/s</option>`).join("")}</select>
+      <button class="pri" id="op0">Đặt bitrate</button><button id="sv0" title="Lưu bitrate vào flash của thiết bị">Lưu vào flash</button></div>
+    <div class="row"><label class="ck"><input type="checkbox" id="tm0" ${C.term ? "checked" : ""}> Kết cuối 120 Ω</label><button id="cl0">Ngừng hiển thị</button></div>
+    <div class="row">Lọc ID <input id="fi0" class="mono" placeholder="hex" style="width:80px"> Mask <input id="fm0" class="mono" placeholder="7FF" style="width:80px"><select id="fx0"><option value="S">11-bit</option><option value="X">29-bit</option></select><button id="fa0">Áp dụng</button><button id="fo0">Nhận tất cả</button></div>
+    <div class="mu">Thiết bị luôn ở chế độ Normal (có ACK), không có listen-only, tự dò bitrate hay bộ đếm lỗi. Bitrate 20 kbit/s – 1 Mbit/s, điểm lấy mẫu 87,5 %. Thiết bị không cách ly. Gửi chu kỳ do PC đảm nhận.</div>`;
+  $("#op0").onclick = () => { cmd(`XO 0 ${$("#br0").value} N`); App.ch[0].br = +$("#br0").value; };
+  $("#sv0").onclick = () => cmd("XV");
+  $("#cl0").onclick = () => cmd("XC 0");
+  $("#tm0").onchange = e => cmd(`XT 0 ${e.target.checked ? 1 : 0}`);
+  $("#fa0").onclick = () => cmd(`XF 0 ${$("#fi0").value || "0"} ${$("#fm0").value || "0"} ${$("#fx0").value}`);
+  $("#fo0").onclick = () => cmd("XF 0 off");
+}
+function renderChCards() {
+  if (App.devType === "v6" && App.link) { renderV6Card(); return; }
+  [0, 1, 2, 3].forEach(c => {
+    const C = App.ch[c], dis = !App.ext && c > 0 ? "disabled" : "", fd = C.fdCap;
+    $("#chCard" + c).innerHTML = `<h3>Kênh ${c} · ${fd ? "CAN FD (MCP2518FD)" : "CAN 2.0 (TWAI)"}</h3>
+    <div class="row">Bitrate <select id="br${c}" ${dis}>${BITRATES.map(b => `<option value="${b}" ${b === C.br ? "selected" : ""}>${brTxt(b)}bit/s</option>`).join("")}<option value="x" ${BITRATES.includes(C.br) ? "" : "selected"}>Tuỳ chọn…</option></select>
+      <input id="brx${c}" type="number" style="width:90px;${BITRATES.includes(C.br) ? "display:none" : ""}" value="${C.br}" ${dis}></div>
+    ${fd ? `<div class="row">Pha dữ liệu <select id="db${c}" ${dis}><option value="0" ${!C.dbr ? "selected" : ""}>Tắt (chỉ CAN 2.0)</option>${DBITRATES.map(b => `<option value="${b}" ${b === C.dbr ? "selected" : ""}>${brTxt(b)}bit/s</option>`).join("")}</select></div>` : ""}
+    <div class="row">Chế độ <select id="md${c}" ${dis}><option value="L" ${C.mode === "L" ? "selected" : ""}>Listen-only (chỉ nghe, an toàn)</option><option value="N" ${C.mode === "N" ? "selected" : ""}>Normal (ACK + gửi)</option><option value="S" ${C.mode === "S" ? "selected" : ""}>Self-test</option></select></div>
+    <div class="row"><label class="ck"><input type="checkbox" id="tm${c}" ${C.term ? "checked" : ""} ${dis}> Kết cuối 120 Ω</label>${fd ? "" : `<label class="ck"><input type="checkbox" id="ar${c}" checked ${dis}> Tự phục hồi Bus-Off</label>`}</div>
+    <div class="row"><button class="pri" id="op${c}" ${dis}>Mở</button><button id="cl${c}" ${dis}>Đóng</button><button id="ab${c}" ${dis || (!App.ext ? "disabled" : "")}>Tự dò bitrate</button>${fd ? "" : `<button id="rc${c}" ${dis}>Phục hồi Bus-Off</button>`}</div>
+    <div class="row">Lọc ID <input id="fi${c}" class="mono" placeholder="hex" style="width:80px" ${dis}> Mask <input id="fm${c}" class="mono" placeholder="7FF" style="width:80px" ${dis}><select id="fx${c}" ${dis}><option value="S">11-bit</option><option value="X">29-bit</option></select><button id="fa${c}" ${dis}>Áp dụng</button><button id="fo${c}" ${dis}>Tắt</button></div>
+    <div class="mu">${fd ? "MCP2518FD tự phục hồi Bus-Off. Timestamp phần cứng 1 µs. Tự dò thử cả pha dữ liệu khi trên bus có khung FD." : "Mask: bit = 1 phải khớp. Ví dụ ID 580 / Mask 780 → chỉ nhận SDO phản hồi."}</div>`;
+    const br = () => $("#br" + c).value === "x" ? +$("#brx" + c).value : +$("#br" + c).value;
+    $("#br" + c).onchange = () => $("#brx" + c).style.display = $("#br" + c).value === "x" ? "" : "none";
+    $("#op" + c).onclick = () => {
+      const b = br(), md = $("#md" + c).value, d = fd ? +$("#db" + c).value : 0;
+      if (App.ext) { cmd(`XO ${c} ${b} ${md}${d ? " " + d : ""}`); App.ch[c].dbr = d; }
+      else { const i = BITRATES.indexOf(b); if (i < 0) return con("SLCAN chuẩn chỉ hỗ trợ bitrate S0–S8", "er"); cmd("C"); cmd("S" + i); cmd(md === "L" ? "L" : "O"); App.ch[0].state = "RUN"; App.ch[0].br = b; App.ch[0].mode = md; updateChips(); }
+    };
+    $("#cl" + c).onclick = () => { if (App.ext) cmd(`XC ${c}`); else { cmd("C"); App.ch[0].state = "STOP"; updateChips(); } };
+    $("#ab" + c).onclick = () => { con(`Đang dò bitrate CH${c} (listen-only)…`); cmd(`XA ${c}`); };
+    if (!fd) { $("#rc" + c).onclick = () => cmd(`XR ${c}`); $("#ar" + c).onchange = e => cmd(`XZ ${c} ${e.target.checked ? 1 : 0}`); }
+    $("#tm" + c).onchange = e => cmd(`XT ${c} ${e.target.checked ? 1 : 0}`);
+    $("#fa" + c).onclick = () => cmd(`XF ${c} ${$("#fi" + c).value || "0"} ${$("#fm" + c).value || "0"} ${$("#fx" + c).value}`);
+    $("#fo" + c).onclick = () => cmd(`XF ${c} off`);
+  });
+}
+renderChCards();
+function updateChips() {
+  [0, 1, 2, 3].forEach(c => {
+    const C = App.ch[c], s = C.state;
+    $("#dCh" + c).className = "dot " + (s === "RUN" ? "ok" : s === "EWARN" || s === "EPASS" ? "wa" : s === "BOFF" || s === "RECOV" || s === "NODEV" ? "er" : "");
+    $("#sCh" + c).textContent = C.kind === "V" && !C.br ? `bitrate chưa đặt · ${C.load.toFixed(1)}%` : s === "STOP" ? "đóng" : s === "NODEV" ? "không có chip" : `${brTxt(C.br)}${C.dbr ? "/" + brTxt(C.dbr) : ""} · ${s} · ${C.load.toFixed(1)}%`;
+  });
+  if (App.parser) $("#linkStat").innerHTML = `<span class="mu">Gói nhị phân</span><span>${App.parser.bins.toLocaleString("vi-VN")}</span><span class="mu">Gói lỗi checksum</span><span>${App.parser.bad}</span>`;
+}
+$("#rawSend").onclick = () => { const v = $("#rawCmd").value.trim(); if (v) cmd(v); };
+$("#rawCmd").onkeydown = e => { if (e.key === "Enter") $("#rawSend").click(); };
+$("#wSave").onclick = () => cmd(`XW ${$("#wSsid").value.trim()} ${$("#wPass").value}`.trim());
+$("#cfgSave").onclick = () => cmd("XV");
+$("#devReboot").onclick = () => cmd("XB");
+
+/* ---------- Trace ---------- */
+function parseFilter(s) {
+  const inc = [], exc = [];
+  s.split(/[,;\s]+/).filter(Boolean).forEach(t => {
+    const neg = t[0] === "!"; if (neg) t = t.slice(1);
+    const [a, b] = t.split("-").map(x => parseInt(x, 16)); if (isNaN(a)) return;
+    (neg ? exc : inc).push([a, isNaN(b) ? a : b]);
+  });
+  return id => (!inc.length || inc.some(([a, b]) => id >= a && id <= b)) && !exc.some(([a, b]) => id >= a && id <= b);
+}
+let flt = parseFilter("");
+$("#trFilt").oninput = e => flt = parseFilter(e.target.value);
+$("#trPause").onclick = e => { App.paused = !App.paused; e.target.textContent = App.paused ? "▶ Tiếp tục" : "⏸ Tạm dừng"; };
+$("#trClear").onclick = () => { App.frames = []; App.fixed.clear(); };
+function passTrace(f) {
+  const c = $("#trCh").value; if (c !== "" && +c !== f.ch) return false;
+  if (f.dir === "E") return $("#trEv").checked;
+  if (f.dir === "T" && !$("#trTx").checked) return false;
+  return flt(f.id);
+}
+const idTxt = f => f.dir === "E" ? "—" : H(f.id, f.ext ? 8 : 3);
+const typTxt = f => f.dir === "E" ? "ERR" : (f.ext ? "EXT" : "STD") + (f.fd ? (f.brs ? " FD·BRS" : " FD") : "") + (f.rtr ? " RTR" : "");
+const lenTxt = f => f.fd ? f.data.length : f.dlc;
+function renderTrace() {
+  if (App.paused) return;
+  const fixed = $("#trFixed").checked;
+  $("#trHead").innerHTML = fixed
+    ? "<tr><th>Thời gian</th><th>Kênh</th><th>ID</th><th>Loại</th><th>Độ dài</th><th>Dữ liệu</th><th>Số lần</th><th>Chu kỳ (ms)</th><th>Diễn giải</th></tr>"
+    : "<tr><th>Thời gian (s)</th><th>Kênh</th><th>Hướng</th><th>ID</th><th>Loại</th><th>Độ dài</th><th>Dữ liệu</th><th>Diễn giải</th></tr>";
+  let h = "";
+  if (fixed) {
+    const rows = [...App.fixed.values()].filter(e => passTrace(e.f)).sort((a, b) => a.f.ch - b.f.ch || a.f.id - b.f.id);
+    for (const e of rows) { const f = e.f; h += `<tr class="${f.dir === "T" ? "tx" : ""}"><td>${fmtT(f.t)}</td><td>${f.ch}</td><td>${idTxt(f)}</td><td>${typTxt(f)}</td><td>${lenTxt(f)}</td><td class="dat">${hexBytes(f.data)}</td><td>${e.n}</td><td>${e.dt ? e.dt.toFixed(1) : ""}</td><td class="int">${esc(interp(f))}</td></tr>`; }
+  } else {
+    const out = []; for (let i = App.frames.length - 1; i >= 0 && out.length < 400; i--) { const f = App.frames[i]; if (passTrace(f)) out.push(f); }
+    for (const f of out) h += `<tr class="${f.dir === "T" ? "tx" : f.dir === "E" ? "ev" : ""}"><td>${fmtT(f.t)}</td><td>${f.ch}</td><td>${f.dir === "E" ? "!" : f.dir === "T" ? "Tx" : "Rx"}</td><td>${idTxt(f)}</td><td>${typTxt(f)}</td><td>${lenTxt(f)}</td><td class="dat">${hexBytes(f.data)}</td><td class="int">${esc(interp(f))}</td></tr>`;
+  }
+  $("#trBody").innerHTML = h;
+}
+
+/* ---------- Gửi ---------- */
+const txItems = []; const jsTimers = {};
+function txRead() {
+  const ext = $("#txExt").checked, fd = $("#txFd").checked, rtr = !fd && $("#txRtr").checked, id = parseInt($("#txId").value, 16) & (ext ? 0x1FFFFFFF : 0x7FF);
+  let n = +$("#txDlc").value; if (!fd && n > 8) n = 8;
+  const data = rtr ? Array(n).fill(0) : parseHexData($("#txData").value).concat(Array(64).fill(0)).slice(0, n);
+  return { ch: +$("#txCh").value, id, ext, rtr, fd, brs: fd && $("#txBrs").checked, data, per: Math.max(0, +$("#txPer").value) };
+}
+$("#txSend").onclick = () => { const t = txRead(); if (!sendFrame(t.ch, t.id, t.ext, t.rtr, t.data, t.fd, t.brs)) con("Không gửi được (chưa kết nối hoặc kênh không hỗ trợ)", "er"); };
+$("#txAdd").onclick = () => {
+  const t = txRead(); if (txItems.length >= 16) return con("Tối đa 16 khe", "er");
+  const slot = [...Array(16).keys()].find(s => !txItems.some(x => x.slot === s)); t.slot = slot; t.active = false; txItems.push(t); renderTx();
+};
+function txToggle(i) {
+  const t = txItems[i];
+  if (!t.per) { sendFrame(t.ch, t.id, t.ext, t.rtr, t.data, t.fd, t.brs); return; }
+  if (!t.active && t.fd && (!App.ch[t.ch].fdCap || !App.ch[t.ch].dbr)) return con(`Kênh ${t.ch} chưa ở chế độ CAN FD`, "er");
+  t.active = !t.active;
+  const dlc = t.fd ? len2dlc(t.data.length) : t.data.length;
+  if (App.ext) cmd(t.active ? `XP ${t.slot} ${t.per} ${t.ch} ${H(t.id, t.ext ? 8 : 3)} ${t.ext ? "X" : "S"} ${dlc} ${t.data.map(b => H(b, 2)).join("")}${t.fd ? (t.brs ? " FB" : " F") : ""}`.replace("  F", " F") : `XP ${t.slot} 0`);
+  else { clearInterval(jsTimers[t.slot]); if (t.active) jsTimers[t.slot] = setInterval(() => sendFrame(t.ch, t.id, t.ext, t.rtr, t.data, t.fd, t.brs), t.per); }
+  renderTx();
+}
+function txDel(i) { const t = txItems[i]; if (t.active) txToggle(i); txItems.splice(i, 1); renderTx(); }
+function renderTx() {
+  $("#txList").innerHTML = txItems.map((t, i) => `<tr><td>${t.slot}</td><td>${t.ch}</td><td>${H(t.id, t.ext ? 8 : 3)}</td><td>${t.ext ? "EXT" : "STD"}${t.fd ? (t.brs ? " FD·BRS" : " FD") : ""}${t.rtr ? " RTR" : ""}</td><td>${t.data.length}</td><td class="dat">${hexBytes(t.data)}</td><td>${t.per || "—"}</td><td class="${t.active ? "ok" : "mu"}">${t.per ? (t.active ? "Đang phát" : "Dừng") : "1 lần"}</td>
+  <td><button onclick="txToggle(${i})">${t.per ? (t.active ? "Dừng" : "Chạy") : "Gửi"}</button> <button onclick="txDel(${i})">✕</button></td></tr>`).join("");
+}
+
+/* ---------- Thống kê ---------- */
+function renderStats() {
+  [0, 1, 2, 3].forEach(c => {
+    const C = App.ch[c];
+    $("#st" + c).innerHTML = `<h3>Kênh ${c}${C.fdCap ? " FD" : ""} · ${brTxt(C.br)}bit/s${C.dbr ? " / " + brTxt(C.dbr) + "bit/s" : ""} · ${{ N: "Normal", L: "Listen-only", S: "Self-test" }[C.mode] || C.mode}</h3>
+    <div class="kv"><span class="mu">Trạng thái</span><span class="${C.state === "RUN" ? "ok" : C.state === "STOP" ? "mu" : C.state.startsWith("E") ? "wa" : "er"}">${C.state}</span>
+    <span class="mu">TEC / REC</span><span>${C.tec} / ${C.rec}</span><span class="mu">Khung nhận / gửi</span><span>${C.rx} / ${C.tx}</span>
+    <span class="mu">Lỗi bus / mất khung</span><span>${C.err} / ${C.lost}</span><span class="mu">Kết cuối 120 Ω</span><span>${C.term ? "BẬT" : "tắt"}</span>
+    <span class="mu">Tải bus</span><span><div class="bar"><i style="width:${Math.min(100, C.load)}%;background:${C.load > 70 ? "var(--er)" : C.load > 40 ? "var(--wa)" : "var(--ac)"}"></i></div>${C.load.toFixed(1)} %</span></div>`;
+  });
+  drawLines($("#loadCv"), App.ch.map(c => c.loadHist), CH_COLORS, 0, 100);
+  const rows = [...App.fixed.values()].sort((a, b) => b.n - a.n).slice(0, 300);
+  $("#idStat").innerHTML = rows.map(e => {
+    const f = e.f, avg = e.dts.length ? e.dts.reduce((a, b) => a + b, 0) / e.dts.length : 0;
+    const jit = e.dts.length > 1 ? Math.sqrt(e.dts.reduce((a, b) => a + (b - avg) ** 2, 0) / e.dts.length) : 0;
+    const span = e.last - e.first;
+    return `<tr><td>${f.ch}</td><td>${idTxt(f)}</td><td>${e.n}</td><td>${avg ? avg.toFixed(2) : ""}</td><td>${jit ? jit.toFixed(2) : ""}</td><td>${span > 0 ? ((e.n - 1) / span).toFixed(1) : ""}</td><td class="dat">${hexBytes(f.data)}</td></tr>`;
+  }).join("");
+}
+function drawLines(cv, series, colors, ymin, ymax, xs) {
+  const g = cv.getContext("2d"), W = cv.width, Hh = cv.height; g.clearRect(0, 0, W, Hh);
+  g.strokeStyle = "#d0d4d8"; g.fillStyle = "#5c656e"; g.font = "11px sans-serif"; g.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { const y = 8 + (Hh - 20) * i / 4; g.beginPath(); g.moveTo(40, y); g.lineTo(W, y); g.stroke(); g.fillText((ymax - (ymax - ymin) * i / 4).toFixed(ymax - ymin < 10 ? 2 : 0), 2, y + 4); }
+  series.forEach((s, k) => {
+    if (s.length < 2) return; g.strokeStyle = colors[k]; g.lineWidth = 1.6; g.beginPath();
+    s.forEach((v, i) => { const x = xs ? 40 + (W - 40) * xs[i] : 40 + (W - 40) * i / Math.max(1, (xs ? 1 : 119)); const y = 8 + (Hh - 20) * (1 - (v - ymin) / ((ymax - ymin) || 1)); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke();
+  });
+}
+
+/* ---------- CANopen ---------- */
+for (let n = 1; n <= 127; n++) $("#nmtNode").insertAdjacentHTML("beforeend", `<option value="${n}">${n}</option>`);
+$$("[data-nmt]").forEach(b => b.onclick = () => sendFrame(+$("#coCh").value, 0, false, false, [+b.dataset.nmt, +$("#nmtNode").value]));
+$("#coSync").onclick = () => sendFrame(+$("#coCh").value, 0x80, false, false, []);
+$("#sdoRd").onclick = async () => {
+  const ch = +$("#coCh").value, n = +$("#sdoNode").value, idx = parseInt($("#sdoIdx").value, 16), sub = parseInt($("#sdoSub").value, 16), t = $("#sdoType").value;
+  try { const b = await SDO.upload(ch, n, idx, sub); const v = sdoDecode(b, t); $("#sdoVal").value = String(v).replace(/^"|"$/g, "").replace(/ \(0x.*\)$/, ""); sdoLog(`✔ Đọc n${n} ${H(idx, 4)}:${H(sub, 2)} = ${v}  [${hexBytes(b)}]`, "ok"); }
+  catch (e) { sdoLog(`✖ Đọc n${n} ${H(idx, 4)}:${H(sub, 2)}: ${e.message}`, "er"); }
+};
+$("#sdoWr").onclick = async () => {
+  const ch = +$("#coCh").value, n = +$("#sdoNode").value, idx = parseInt($("#sdoIdx").value, 16), sub = parseInt($("#sdoSub").value, 16), t = $("#sdoType").value;
+  const b = sdoEncode($("#sdoVal").value, t);
+  try { await SDO.download(ch, n, idx, sub, b); sdoLog(`✔ Ghi n${n} ${H(idx, 4)}:${H(sub, 2)} ← [${hexBytes(b)}]`, "ok"); }
+  catch (e) { sdoLog(`✖ Ghi n${n} ${H(idx, 4)}:${H(sub, 2)}: ${e.message}`, "er"); }
+};
+async function readDevInfo(ch, n) {
+  const o = CO.node(ch, n);
+  try { o.type = "0x" + H(u32(await SDO.upload(ch, n, 0x1000, 0), 0), 8); } catch (e) { sdoLog(`n${n} 1000h: ${e.message}`, "er"); return; }
+  try { o.name = sdoDecode(await SDO.upload(ch, n, 0x1008, 0), "str").replace(/"/g, ""); } catch { }
+  const items = [[0x1009, 0, "str", "HW"], [0x100A, 0, "str", "SW"], [0x1018, 1, "u32", "Vendor ID"], [0x1018, 2, "u32", "Product code"], [0x1018, 3, "u32", "Revision"], [0x1018, 4, "u32", "Serial"]];
+  const parts = [`Node ${n}: ${o.name} · DeviceType ${o.type}`];
+  for (const [i, s, t, lbl] of items) { try { parts.push(`${lbl}=${sdoDecode(await SDO.upload(ch, n, i, s), t)}`); } catch { } }
+  sdoLog("ℹ " + parts.join(" · "));
+}
+$("#sdoInfo").onclick = () => readDevInfo(+$("#coCh").value, +$("#sdoNode").value);
+$("#coScan").onclick = async () => {
+  const ch = +$("#coCh").value; sdoLog("Quét node 1–127…");
+  let found = 0;
+  for (let n = 1; n <= 127; n++) {
+    try { const b = await SDO.upload(ch, n, 0x1000, 0, 60); const o = CO.node(ch, n); o.type = "0x" + H(u32(b, 0), 8); if (o.state === "?") o.state = "(trả lời SDO)"; found++; } catch { }
+  }
+  sdoLog(`Quét xong: ${found} node trả lời.`, found ? "ok" : "wa");
+  for (const o of CO.nodes.values()) if (o.ch === ch && !o.name) await readDevInfo(ch, o.n).catch(() => { });
+};
+function renderCO() {
+  const now = App.frames.length ? App.frames[App.frames.length - 1].t : 0;
+  $("#coNodes").innerHTML = [...CO.nodes.values()].sort((a, b) => a.ch - b.ch || a.n - b.n).map(o => {
+    const age = o.hb ? now - o.hb : 0, lost = o.hb && o.hbP && age * 1000 > o.hbP * 2.5;
+    return `<tr><td>${o.ch}:${o.n}</td><td class="${lost ? "er" : o.state === "Operational" ? "ok" : "wa"}">${lost ? "MẤT HEARTBEAT" : o.state}</td><td>${o.hbP ? o.hbP.toFixed(0) + " ms" : "—"}</td><td>${esc(o.name)}</td><td>${o.type}</td><td>${o.emcy}</td><td><button onclick="$('#sdoNode').value=${o.n};readDevInfo(${o.ch},${o.n})">Đọc</button></td></tr>`;
+  }).join("");
+  $("#coEmcy").innerHTML = CO.emcy.slice(0, 50).map(e => `<tr><td>${fmtT(e.t)}</td><td>${e.n}</td><td>${H(e.code, 4)}</td><td>${EMCY_CLS(e.code)}</td><td>${H(e.reg, 2)}</td><td>${hexBytes(e.mfr)}</td></tr>`).join("");
+}
+
+/* ---------- J1939 ---------- */
+$("#jReq").onclick = () => {
+  const p = +$("#jReqPgn").value, da = parseInt($("#jReqDa").value, 16) & 255;
+  const ok = sendFrame(+$("#jCh").value, 0x18EA0000 | (da << 8) | 0xF9, true, false, [p & 255, (p >> 8) & 255, (p >> 16) & 255]);
+  $("#jMsg").textContent = ok ? `Đã gửi yêu cầu PGN ${p}` : "Không gửi được – kênh phải mở ở chế độ Normal";
+  $("#jMsg").className = ok ? "ok" : "er";
+};
+function renderJ() {
+  const ch = +$("#jCh").value; let h = "";
+  for (const [k, e] of [...J.params].sort()) {
+    if (!k.startsWith(ch + ":")) continue;
+    for (const [spn, nm, u, fn] of SPN[e.pgn]) { const v = fn(e.d); h += `<tr><td>${H(e.sa, 2)}</td><td>${e.pgn}</td><td>${PGN_NAME[e.pgn] || ""}</td><td>${spn}</td><td style="font-family:sans-serif">${nm}</td><td>${v === NA ? '<span class="mu">N/A</span>' : `<b>${+v.toFixed(2)}</b> ${u}`}</td><td>${e.per ? e.per.toFixed(0) + " ms" : ""}</td></tr>`; }
+  }
+  $("#jSpn").innerHTML = h;
+  $("#jAc").innerHTML = [...J.ac.values()].filter((_, i) => true).map(a => { const n = nameDecode(a.d); return `<tr><td>${H(a.sa, 2)}</td><td>${n.id}</td><td>${n.mfr}</td><td>${n.fn} ${J_FUNC[n.fn] || ""}</td><td>${J_IND[n.ig]}</td><td>${n.aac ? "có" : "không"}</td></tr>`; }).join("");
+  const lamp = l => [["MIL", 6], ["Đỏ", 4], ["Vàng", 2], ["Bảo vệ", 0]].filter(([, s]) => ((l >> s) & 3) === 1).map(x => x[0]).join(", ") || "tắt";
+  $("#jDm1").innerHTML = [...J.dm1.entries()].filter(([k]) => k.startsWith(ch + ":")).map(([, e]) => e.list.length ? e.list.map(x => `<tr><td>${H(e.sa, 2)}</td><td>${lamp(e.lamp)}</td><td>${x.spn}</td><td>${x.fmi}</td><td>${x.oc}</td><td style="font-family:sans-serif">${SPN_DESC[x.spn] || "SPN " + x.spn}: ${FMI[x.fmi] || ""}</td></tr>`).join("") : `<tr><td>${H(e.sa, 2)}</td><td>${lamp(e.lamp)}</td><td colspan="4" class="ok">Không có lỗi</td></tr>`).join("");
+  $("#jTp").innerHTML = [...J.mp.entries()].filter(([k]) => k.startsWith(ch + ":")).map(([, e]) => {
+    const ascii = e.d.every(b => b >= 32 && b < 127) ? '"' + String.fromCharCode(...e.d) + '"' : hexBytes(e.d);
+    return `<tr><td>${H(e.sa, 2)}</td><td>${e.pgn} ${PGN_NAME[e.pgn] || ""}</td><td>${e.d.length}</td><td style="white-space:normal">${esc(ascii)}</td></tr>`;
+  }).join("");
+}
+
+/* ---------- DBC ---------- */
+$("#dbcFile").onchange = async e => { const f = e.target.files[0]; if (f) DBC.load(await f.text()); };
+$("#dbcDemo").onclick = () => DBC.load(DEMO_DBC);
+function setPlot(k) { DBC.plot = DBC.plot === k ? null : k; DBC.hist = []; $("#plotName").textContent = DBC.plot || "Chọn ☐ ở cột “Vẽ”"; }
+function renderDBC() {
+  const rows = []; DBC.msgs.forEach(m => m.sigs.forEach(s => { const k = m.name + "." + s.name, v = DBC.vals.get(k); rows.push(`<tr><td>${m.name} (${H(m.id, m.ext ? 8 : 3)})</td><td>${s.name}</td><td><b>${v ? esc(v.txt) : '<span class="mu">—</span>'}</b></td><td>${esc(s.unit)}</td><td>${v ? v.r : ""}</td><td><input type="checkbox" ${DBC.plot === k ? "checked" : ""} onchange="setPlot('${k}')"></td></tr>`); }));
+  $("#dbcSig").innerHTML = rows.join("");
+  if (DBC.plot && DBC.hist.length > 1) {
+    const tEnd = DBC.hist[DBC.hist.length - 1][0], pts = DBC.hist.filter(p => p[0] > tEnd - 30);
+    let mn = Math.min(...pts.map(p => p[1])), mx = Math.max(...pts.map(p => p[1])); if (mn === mx) { mn -= 1; mx += 1; }
+    drawLines($("#plotCv"), [pts.map(p => p[1])], ["#f2b134"], mn, mx, pts.map(p => (p[0] - (tEnd - 30)) / 30));
+  }
+}
+
+/* ---------- LIN (USB-CAN V6.0) ---------- */
+const LIN = {
+  rows: [], dirty: false, timer: null,
+  add(r) { this.rows.push(r); if (this.rows.length > 5000) this.rows.splice(0, 1000); this.dirty = true; if (App.rec) App.rec.push({ ch: "LIN", t: r.t, dir: r.dir, id: r.id, ext: false, rtr: false, dlc: r.dlc, data: r.data, ev: "LIN" }); },
+  render() {
+    if (!this.dirty) return; this.dirty = false;
+    const ST = { 0: "", 1: "Classic · đúng", 2: "Enhanced · đúng", 255: "Sai checksum" };
+    $("#linCnt").textContent = this.rows.length + " khung";
+    $("#linBody").innerHTML = this.rows.slice(-400).reverse().map(r => `<tr class="${r.dir === "T" ? "tx" : r.st === 255 ? "ev" : ""}"><td>${fmtT(r.t)}</td><td>${r.dir === "T" ? "Tx" : "Rx"}</td><td>${H(r.id, 2)}</td><td>${H(linPid(r.id), 2)}</td><td>${r.dlc || "header"}</td><td class="dat">${hexBytes(r.data)}</td><td>${r.dlc ? H(r.crc, 2) : ""}</td><td class="${r.st === 255 ? "er" : r.dir === "R" ? "ok" : ""}">${r.dir === "T" ? (r.dlc ? (r.st === 1 ? "Classic" : "Enhanced") : "Đọc slave") : ST[r.st] ?? H(r.st, 2)}</td></tr>`).join("");
+  }
+};
+$("#linApply").onclick = () => { cmd(`XLM ${$("#linMode").value}`); cmd(`XLB ${$("#linBaud").value}`); };
+function linSendOnce() {
+  const id = parseInt($("#linId").value, 16) & 0x3F, hdr = $("#linHdr").checked, d = hdr ? [] : parseHexData($("#linData").value).slice(0, 8);
+  if (!App.link) return con("Chưa kết nối", "er");
+  App.link.write(`XLS ${H(id, 2)} ${d.length} ${d.map(b => H(b, 2)).join("") || "00"} ${$("#linCk").value}\r`);
+}
+$("#linSend").onclick = () => {
+  clearInterval(LIN.timer); LIN.timer = null; linSendOnce();
+  const p = +$("#linPer").value; if (p > 0) LIN.timer = setInterval(linSendOnce, Math.max(5, p));
+};
+$("#linStop").onclick = () => { clearInterval(LIN.timer); LIN.timer = null; };
+$("#linClr").onclick = () => { LIN.rows = []; LIN.dirty = true; };
+
+/* ---------- Ghi log ---------- */
+$("#recBtn").onclick = e => {
+  if (App.rec) { App.recDone = App.rec; App.rec = null; e.target.textContent = "⏺ Bắt đầu ghi"; }
+  else { App.rec = []; App.recDone = null; App.recStart = new Date(); e.target.textContent = "⏹ Dừng ghi"; }
+};
+$("#recClr").onclick = () => { App.rec = App.rec ? [] : null; App.recDone = null; };
+function csvOf(arr) {
+  return "time_s,channel,dir,id_hex,ext,rtr,fd,brs,esi,dlc,len,data,event\n" + arr.map(f => `${fmtT(f.t)},${f.ch},${f.dir},${f.dir === "E" ? "" : H(f.id, f.ext ? 8 : 3)},${f.ext ? 1 : 0},${f.rtr ? 1 : 0},${f.fd ? 1 : 0},${f.brs ? 1 : 0},${f.esi ? 1 : 0},${f.dlc},${f.data.length},${hexBytes(f.data)},${f.ev || ""}`).join("\n");
+}
+function ascOf(arr, start) {
+  const t0 = arr.length ? arr[0].t : 0, mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], d = start || new Date();
+  const hh = d.getHours(), ap = hh >= 12 ? "pm" : "am";
+  let s = `date ${wd[d.getDay()]} ${mon[d.getMonth()]} ${d.getDate()} ${String(hh % 12 || 12).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}.000 ${ap} ${d.getFullYear()}\nbase hex  timestamps absolute\ninternal events logged\nBegin Triggerblock\n`;
+  for (const f of arr) {
+    const t = (f.t - t0).toFixed(6).padStart(11);
+    if (f.dir === "E") { s += `${t} ${f.ch + 1}  ErrorFrame\n`; continue; }
+    const id = H(f.id, 1) + (f.ext ? "x" : "");
+    if (f.fd) {   // dòng CANFD theo định dạng python-can / Vector
+      const fl = 0x1000 | (f.brs ? 0x2000 : 0) | (f.esi ? 0x4000 : 0);
+      s += `${t} CANFD ${String(f.ch + 1).padStart(3)} ${f.dir === "T" ? "Tx" : "Rx"} ${id.padStart(8)}                                  ${f.brs ? 1 : 0} ${f.esi ? 1 : 0} ${H(f.dlc, 1)} ${String(f.data.length).padStart(2)} ${hexBytes(f.data)} 0 0 ${H(fl, 8)} 0 0 0 0 0\n`;
+      continue;
+    }
+    s += `${t} ${f.ch + 1}  ${id.padEnd(16)}${f.dir === "T" ? "Tx" : "Rx"}   ${f.rtr ? "r" : "d"} ${f.dlc}${f.rtr ? "" : " " + hexBytes(f.data)}\n`;
+  }
+  return s + "End TriggerBlock\n";
+}
+const recData = () => App.rec || App.recDone || [];
+const stamp = () => new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+$("#expCsv").onclick = () => download(`canc6_${stamp()}.csv`, csvOf(recData()));
+$("#expAsc").onclick = () => download(`canc6_${stamp()}.asc`, ascOf(recData(), App.recStart));
+$("#expTrace").onclick = () => download(`canc6_trace_${stamp()}.csv`, csvOf(App.frames));
+
+/* ---------- Vòng cập nhật giao diện ---------- */
+setInterval(() => { App.rate = App.rateCnt; App.rateCnt = 0; }, 1000);
+setInterval(() => {
+  const tab = $("#tabs .on").dataset.t;
+  if (tab === "trace") renderTrace(); else if (tab === "stat") renderStats(); else if (tab === "co") renderCO();
+  else if (tab === "j1939") renderJ(); else if (tab === "dbc") renderDBC(); else if (tab === "lin") LIN.render();
+  $("#fFrames").textContent = App.total.toLocaleString("vi-VN") + " khung";
+  $("#fRate").textContent = App.rate + " khung/s";
+  const r = App.rec || App.recDone; $("#fRec").textContent = App.rec ? `⏺ Đang ghi ${App.rec.length.toLocaleString("vi-VN")} khung` : "";
+  $("#recInfo").textContent = r ? `${r.length.toLocaleString("vi-VN")} khung${App.rec ? " (đang ghi)" : ""}` : "Chưa ghi";
+}, 150);
+</script>
+</body>
+</html>
